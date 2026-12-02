@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attractions | Český Krumlov</title>
+  <meta name="description" content="Castle, old town, rafting and more in Český Krumlov.">
+  <link rel="canonical" href="https://YOUR-USER.github.io/cesky-krumlov/attractions.html">
+  <meta property="og:title" content="Attractions | Český Krumlov">
+  <meta property="og:description" content="Castle, old town, rafting and more in Český Krumlov.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- 1. SKIP LINK (accessibility) and notice banner -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice" role="note">Student project, used for teaching only.</div>
+  <!-- 2. HEADER: logo, navigation, theme button -->
+  <header class="top"><a class="brand" href="index.html">Český&nbsp;Krumlov</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="attractions.html" aria-current="page">Attractions</a></li>
+        <li><a href="products.html">Local products</a></li>
+        <li><a href="visit.html">Plan your visit</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <button id="theme" aria-pressed="false">Dark mode</button>
+  </header>
+  <!-- 3. MAIN CONTENT -->
+  <main id="main">
+    <section class="wrap">
+      <h1>Attractions</h1>
+      <p>Filter by interest.</p>
+      <!-- Filter buttons -->
+      <div class="filters" role="group" aria-label="Filter attractions"><button class="chip on" data-f="all"
+          aria-pressed="true">All</button><button class="chip" data-f="history"
+          aria-pressed="false">History</button><button class="chip" data-f="culture"
+          aria-pressed="false">Culture</button><button class="chip" data-f="nature"
+          aria-pressed="false">Nature</button><button class="chip" data-f="food"
+          aria-pressed="false">Food</button></div>
+      <!-- Attraction cards (data-cat is used by the filter) -->
+      <div class="grid" id="list" aria-live="polite">
+        <article class="card reveal" data-cat="history">
+          <figure class="ph "><img src="images/castle.jpg" alt="Krumlov Castle" loading="lazy" width="800"
+              height="533"></figure>
+          <div><span class="tag">history</span>
+            <h3>Krumlov Castle</h3>
+            <p>Second-largest castle complex in Czechia, with a colourful Round Tower, gardens and a bear
+              moat.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="history">
+          <figure class="ph "><img src="images/old-town.jpg" alt="Old Town (UNESCO)" loading="lazy"
+              width="800" height="533"></figure>
+          <div><span class="tag">history</span>
+            <h3>Old Town (UNESCO)</h3>
+            <p>Medieval lanes and Renaissance houses in a bend of the Vltava, a World Heritage Site since
+              1992.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="nature">
+          <figure class="ph "><img src="images/river.jpg" alt="Vltava rafting" loading="lazy" width="800"
+              height="533"></figure>
+          <div><span class="tag">nature</span>
+            <h3>Vltava rafting</h3>
+            <p>Paddle a canoe or raft through the town on a calm summer day.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="culture">
+          <figure class="ph "><img src="images/theatre.jpg" alt="Revolving Auditorium" loading="lazy"
+              width="800" height="533"></figure>
+          <div><span class="tag">culture</span>
+            <h3>Revolving Auditorium</h3>
+            <p>A rotating open-air theatre in the castle gardens with summer performances.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="culture">
+          <figure class="ph "><img src="images/schiele.jpg" alt="Egon Schiele Art Centrum" loading="lazy"
+              width="800" height="533"></figure>
+          <div><span class="tag">culture</span>
+            <h3>Egon Schiele Art Centrum</h3>
+            <p>Art museum linked to the painter who lived in the town in 1911.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="food">
+          <figure class="ph "><img src="images/brewery.jpg" alt="Eggenberg Brewery" loading="lazy" width="800"
+              height="533"></figure>
+          <div><span class="tag">food</span>
+            <h3>Eggenberg Brewery</h3>
+            <p>Local brewing tradition with tours and tastings.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="nature">
+          <figure class="ph "><img src="images/sumava.jpg" alt="Šumava hikes" loading="lazy" width="800"
+              height="533"></figure>
+          <div><span class="tag">nature</span>
+            <h3>Šumava hikes</h3>
+            <p>Forest trails and viewpoints within easy reach of the town.</p>
+          </div>
+        </article>
+      </div>
+      <!-- Image gallery (opens the lightbox) -->
+      <h2>Gallery</h2>
+      <div class="grid g3"><button class="thumb" data-src="images/castle.jpg" data-alt="Krumlov Castle">
+          <figure class="ph "><img src="images/castle.jpg" alt="Krumlov Castle" loading="lazy" width="800"
+              height="533"></figure>
+        </button><button class="thumb" data-src="images/old-town.jpg" data-alt="Old Town (UNESCO)">
+          <figure class="ph "><img src="images/old-town.jpg" alt="Old Town (UNESCO)" loading="lazy"
+              width="800" height="533"></figure>
+        </button><button class="thumb" data-src="images/river.jpg" data-alt="Vltava rafting">
+          <figure class="ph "><img src="images/river.jpg" alt="Vltava rafting" loading="lazy" width="800"
+              height="533"></figure>
+        </button><button class="thumb" data-src="images/theatre.jpg" data-alt="Revolving Auditorium">
+          <figure class="ph "><img src="images/theatre.jpg" alt="Revolving Auditorium" loading="lazy"
+              width="800" height="533"></figure>
+        </button><button class="thumb" data-src="images/schiele.jpg" data-alt="Egon Schiele Art Centrum">
+          <figure class="ph "><img src="images/schiele.jpg" alt="Egon Schiele Art Centrum" loading="lazy"
+              width="800" height="533"></figure>
+        </button><button class="thumb" data-src="images/brewery.jpg" data-alt="Eggenberg Brewery">
+          <figure class="ph "><img src="images/brewery.jpg" alt="Eggenberg Brewery" loading="lazy" width="800"
+              height="533"></figure>
+        </button></div>
+      <!-- Lightbox dialog -->
+      <dialog id="lb" aria-label="Image viewer"><img alt=""><button id="lbx">Close</button></dialog>
+    </section>
+  </main>
+  <!-- 4. FOOTER: authors and ISO 690 sources -->
+  <footer>
+    <p>Authors: Job Shaji (Jo), [add the names of all real collaborators]. Course: Internet Technologies –
+      Client Side, CZU Prague.</p>
+    <p>Sources (ISO 690): Wikipedia, <em>Český Krumlov</em>; UNESCO World Heritage Centre,
+      <em>Historic Centre of Český Krumlov</em>; official city and castle websites. Images: credit each one in
+      <code>images/CREDITS.md</code>.</p>
+  </footer>
+  <!-- 5. JAVASCRIPT -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
