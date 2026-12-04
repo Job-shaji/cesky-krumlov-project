@@ -6,8 +6,10 @@
 ## 1. Authors
 | Name | Role |
 |---|---|
-| Job Shaji (Jo) | *(add role)* |
-| *(add every student who really collaborated)* | |
+SHAJI JOB
+HEIDARI MEHDI
+MD ABU SUFIAN
+RUHA
 
 ## 2. Project idea
 A modern, responsive website presenting **Český Krumlov** (South Bohemia, UNESCO site) to support local development: tourism, local products and services, and the cultural and natural uniqueness of the town.
@@ -58,3 +60,5 @@ Replace `YOUR-USER` in the canonical links of the five HTML files.
 - [ ] Valid HTML5/CSS3, WCAG 2.2 AA without errors, three responsive levels tested
 - [ ] Speed check recorded, sources cited per ISO 690
 - [ ] ZIP under 50 MB for Moodle
+
+# cesky-krumlov-project
