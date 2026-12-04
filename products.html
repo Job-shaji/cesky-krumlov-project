@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="cream">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local products | Český Krumlov</title>
+  <meta name="description" content="Local honey, glass, pottery and beer from Český Krumlov.">
+  <link rel="canonical" href="https://job-shaji.github.io/-esk-Krumlov-Project/products.html">
+  <meta property="og:title" content="Local products | Český Krumlov">
+  <meta property="og:description" content="Local honey, glass, pottery and beer from Český Krumlov.">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-500-normal.woff2">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add("js")
+  </script>
+</head>
+
+<body>
+  <div class="teaching-notice">Student project used for teaching purpose only</div>
+  <!-- 1. SKIP LINK (accessibility) -->
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 2. HEADER: logo, navigation and palette -->
+  <header class="top"><a class="brand" href="index.html">Český Krumlov</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="products.html" aria-current="page">Local products</a></li>
+        <li><a href="visit.html">Plan your visit</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="hdr-r"><label class="sr" for="palette">Colour palette</label><select id="palette">
+          <option value="cream">Cream</option>
+          <option value="rose">Rose</option>
+          <option value="sage">Sage</option>
+          <option value="midnight">Midnight</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+  <!-- 3. MAIN CONTENT -->
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap"><span class="script">Buy local</span>
+        <h1>Local products and services</h1>
+        <p class="lead">Buying local keeps income in the region.</p>
+      </div>
+    </div>
+    <!-- Product cards -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="grid">
+          <article class="story reveal">
+            <figure class="ph curtain zoomable" data-img="honey" role="button" tabindex="0" aria-label="View larger image: Šumava honey"><img src="images/honey.jpg" alt="Šumava honey"
+                loading="lazy" width="800" height="533"></figure><span class="meta">Local product</span>
+            <h3>Šumava honey</h3>
+            <p>Regional honey from the surrounding hills.</p>
+          </article>
+          <article class="story reveal">
+            <figure class="ph curtain zoomable" data-img="glass" role="button" tabindex="0" aria-label="View larger image: Bohemian glass"><img src="images/glass.jpg" alt="Bohemian glass"
+                loading="lazy" width="800" height="533"></figure><span class="meta">Local product</span>
+            <h3>Bohemian glass</h3>
+            <p>Traditional Czech glass sold in local shops.</p>
+          </article>
+          <article class="story reveal">
+            <figure class="ph curtain zoomable" data-img="pottery" role="button" tabindex="0" aria-label="View larger image: Handmade pottery"><img src="images/pottery.jpg" alt="Handmade pottery"
+                loading="lazy" width="800" height="533"></figure><span class="meta">Local product</span>
+            <h3>Handmade pottery</h3>
+            <p>Local ceramics and crafts.</p>
+          </article>
+          <article class="story reveal">
+            <figure class="ph curtain zoomable" data-img="beer" role="button" tabindex="0" aria-label="View larger image: Eggenberg beer"><img src="images/beer.jpg" alt="Eggenberg beer"
+                loading="lazy" width="800" height="533"></figure><span class="meta">Local product</span>
+            <h3>Eggenberg beer</h3>
+            <p>Beer from the town's brewery.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Services list -->
+    <section class="sec alt">
+      <div class="wrap">
+        <h2>Services</h2>
+        <ul class="ticks">
+          <li>Guided castle and town tours</li>
+          <li>Canoe and raft rental on the Vltava</li>
+          <li>Family-run guesthouses and pensions</li>
+          <li>Cycling and hiking guides in Šumava</li>
+        </ul>
+      </div>
+    </section>
+    <dialog id="lb" aria-label="Image viewer">
+      <button type="button" class="lb-close" id="lbx" aria-label="Close image viewer">&times;</button>
+      <img alt="">
+    </dialog>
+  </main>
+  <!-- 4. FOOTER: authors, links and ISO 690 sources -->
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="logo">Český Krumlov</p>
+          <p>Authors: SHAJI JOB | HEIDARI MEHDI | MD ABU SUFIAN | RUHA<br>Course: Internet
+            Technologies – Client Side, CZU Prague.</p>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="products.html">Local products</a></li>
+            <li><a href="visit.html">Plan your visit</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- 5. JAVASCRIPT -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

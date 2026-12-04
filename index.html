@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="cream">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Český Krumlov</title>
+  <meta name="description" content="Visit Český Krumlov: UNESCO castle town in South Bohemia.">
+  <link rel="canonical" href="https://job-shaji.github.io/-esk-Krumlov-Project/index.html">
+  <meta property="og:title" content="Home | Český Krumlov">
+  <meta property="og:description" content="Visit Český Krumlov: UNESCO castle town in South Bohemia.">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-500-normal.woff2">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add("js")
+  </script>
+</head>
+
+<body>
+  <div class="teaching-notice">Student project used for teaching purpose only</div>
+  <!-- 1. SKIP LINK (accessibility) -->
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 2. HEADER: logo, navigation and palette -->
+  <header class="top"><a class="brand" href="index.html">Český Krumlov</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="products.html">Local products</a></li>
+        <li><a href="visit.html">Plan your visit</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="hdr-r"><label class="sr" for="palette">Colour palette</label><select id="palette">
+          <option value="cream">Cream</option>
+          <option value="rose">Rose</option>
+          <option value="sage">Sage</option>
+          <option value="midnight">Midnight</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+  <!-- 3. MAIN CONTENT -->
+  <main id="main">
+    <section class="hero" aria-label="Welcome">
+      <div class="hero-slides">
+        <figure class="ph slide is-active" data-img="hero" aria-hidden="false"><img
+            src="images/hero.jpg" alt="" width="1600" height="900"></figure>
+        <figure class="ph slide" data-img="hero-1" aria-hidden="true"><img
+            src="images/hero-1.jpg" alt="" width="1600" height="900"></figure>
+        <figure class="ph slide" data-img="hero-2" aria-hidden="true"><img
+            src="images/hero-2.jpg" alt="" width="1600" height="900"></figure>
+      </div>
+      <div class="hero-in"><span class="script">Welcome to</span>
+        <h1>Český Krumlov</h1>
+        <p>A fairy-tale town on the Vltava with a castle, crafts, beer and wild Šumava nature on its doorstep.
+        </p>
+        <a class="btn" href="attractions.html">Explore attractions</a> <a class="btn ghost"
+          href="visit.html">Plan your visit</a>
+      </div>
+      <div class="hero-controls" role="group" aria-label="Choose a featured image">
+        <button type="button" class="hero-control is-active" aria-label="Show image 1" aria-current="true"><span>01</span></button>
+        <button type="button" class="hero-control" aria-label="Show image 2" aria-current="false"><span>02</span></button>
+        <button type="button" class="hero-control" aria-label="Show image 3" aria-current="false"><span>03</span></button>
+      </div>
+    </section>
+    <!-- Project idea and mission with photo collage -->
+    <section class="sec">
+      <div class="wrap split">
+        <div class="collage">
+          <figure class="ph a curtain" data-img="about-1"><img src="images/about-1.jpg"
+              alt="The castle tower above the town" loading="lazy" width="800" height="533"></figure>
+          <figure class="ph b curtain" data-img="about-2"><img src="images/about-2.jpg"
+              alt="A street in the old town" loading="lazy" width="800" height="533"></figure>
+        </div>
+        <div class="reveal"><span class="script">Hello!</span>
+          <h2>About this project</h2>
+          <p><strong>Idea and purpose:</strong> a modern web presentation of Český Krumlov that supports local
+            development: it promotes tourism, local products and services, and the town's cultural and natural
+            uniqueness.</p>
+          <p><strong>Mission:</strong> help visitors discover the town, stay longer and buy local.</p><a
+            class="btn" href="about.html">Project details</a>
+        </div>
+      </div>
+    </section>
+    <!-- Categories -->
+    <section class="sec alt">
+      <div class="wrap">
+        <div class="head reveal"><span class="script">Discover</span>
+          <h2>Explore by interest</h2>
+        </div>
+        <div class="cats">
+          <article class="cat reveal">
+            <figure class="ph" data-img="old-town"><img src="images/old-town.jpg" alt="Old Town"
+                loading="lazy" width="800" height="533"></figure><a
+              href="attractions.html#history">History</a>
+          </article>
+          <article class="cat reveal">
+            <figure class="ph" data-img="theatre"><img src="images/theatre.jpg" alt="Theatre" loading="lazy"
+                width="800" height="533"></figure><a href="attractions.html#culture">Culture</a>
+          </article>
+          <article class="cat reveal">
+            <figure class="ph" data-img="sumava"><img src="images/sumava.jpg" alt="Šumava" loading="lazy"
+                width="800" height="533"></figure><a href="attractions.html#nature">Nature</a>
+          </article>
+          <article class="cat reveal">
+            <figure class="ph" data-img="brewery"><img src="images/brewery.jpg" alt="Brewery" loading="lazy"
+                width="800" height="533"></figure><a href="attractions.html#food">Food</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Quote with background photo -->
+    <section class="quote">
+      <figure class="ph" data-img="quote"><img src="images/quote.jpg" alt=""
+          loading="lazy" width="800" height="533"></figure>
+      <div class="wrap reveal"><span class="script" style="color:#f3d9bd">Český Krumlov</span>
+        <blockquote>A small town with a very big story.</blockquote><a class="btn" href="visit.html">Plan your
+          visit</a>
+      </div>
+    </section>
+    <!-- Statistics -->
+    <section class="sec">
+      <div class="wrap stats">
+        <div class="reveal"><b data-n="1992">1992</b><span>UNESCO inscription</span></div>
+        <div class="reveal"><b data-n="300">300</b><span>approx. historic houses</span></div>
+        <div class="reveal"><b data-n="5">5</b><span>castle courtyards</span></div>
+      </div>
+    </section>
+    <!-- Highlights -->
+    <section class="sec alt">
+      <div class="wrap">
+        <div class="head reveal"><span class="script">Don't miss</span>
+          <h2>Highlights</h2>
+        </div>
+        <div class="grid">
+          <article class="story reveal">
+            <figure class="ph curtain" data-img="castle"><img src="images/castle.jpg" alt="Krumlov Castle"
+                loading="lazy" width="800" height="533"></figure><span class="meta">History</span>
+            <h3>Krumlov Castle</h3>
+            <p>Second-largest castle complex in Czechia, with a colourful Round Tower, gardens and a bear
+              moat.</p>
+          </article>
+          <article class="story reveal">
+            <figure class="ph curtain" data-img="old-town"><img src="images/old-town.jpg"
+                alt="Old Town (UNESCO)" loading="lazy" width="800" height="533"></figure><span
+              class="meta">History</span>
+            <h3>Old Town (UNESCO)</h3>
+            <p>Medieval lanes and Renaissance houses in a bend of the Vltava, a World Heritage Site since
+              1992.</p>
+          </article>
+          <article class="story reveal">
+            <figure class="ph curtain" data-img="river"><img src="images/river.jpg" alt="Vltava rafting"
+                loading="lazy" width="800" height="533"></figure><span class="meta">Nature</span>
+            <h3>Vltava rafting</h3>
+            <p>Paddle a canoe or raft through the town on a calm summer day.</p>
+          </article>
+        </div>
+        <p style="margin-top:2rem"><a class="btn ghost" href="attractions.html">View all attractions</a></p>
+      </div>
+    </section>
+    <!-- Gallery strip (opens the lightbox) -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>Gallery</h2>
+        </div>
+        <div class="strip"><button class="thumb" aria-label="Open Krumlov Castle">
+            <figure class="ph" data-img="castle"><img src="images/castle.jpg" alt="Krumlov Castle"
+                loading="lazy" width="800" height="533"></figure>
+          </button><button class="thumb" aria-label="Open Old Town (UNESCO)">
+            <figure class="ph" data-img="old-town"><img src="images/old-town.jpg" alt="Old Town (UNESCO)"
+                loading="lazy" width="800" height="533"></figure>
+          </button><button class="thumb" aria-label="Open Vltava rafting">
+            <figure class="ph" data-img="river"><img src="images/river.jpg" alt="Vltava rafting"
+                loading="lazy" width="800" height="533"></figure>
+          </button><button class="thumb" aria-label="Open Revolving Auditorium">
+            <figure class="ph" data-img="theatre"><img src="images/theatre.jpg" alt="Revolving Auditorium"
+                loading="lazy" width="800" height="533"></figure>
+          </button>          <button class="thumb" aria-label="Open Egon Schiele Art Centrum">
+            <figure class="ph" data-img="schiele"><img src="images/schiele.jpg" alt="Egon Schiele Art Centrum"
+                loading="lazy" width="800" height="533"></figure>
+          </button><button class="thumb" aria-label="Open Eggenberg Brewery">
+            <figure class="ph" data-img="brewery"><img src="images/brewery.jpg" alt="Eggenberg Brewery"
+                loading="lazy" width="800" height="533"></figure>
+          </button></div>
+        <dialog id="lb" aria-label="Image viewer"><img alt=""><br><button class="btn" id="lbx">Close</button>
+        </dialog>
+      </div>
+    </section>
+  </main>
+  <!-- 4. FOOTER: authors, links and ISO 690 sources -->
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="logo">Český Krumlov</p>
+          <p>Authors: SHAJI JOB | HEIDARI MEHDI | MD ABU SUFIAN | RUHA<br>Course: Internet
+            Technologies – Client Side, CZU Prague.</p>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="products.html">Local products</a></li>
+            <li><a href="visit.html">Plan your visit</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- 5. JAVASCRIPT -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

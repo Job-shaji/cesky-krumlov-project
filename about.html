@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="cream">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Český Krumlov</title>
+  <meta name="description" content="PRD, DoD and project information.">
+  <link rel="canonical" href="https://job-shaji.github.io/-esk-Krumlov-Project/about.html">
+  <meta property="og:title" content="About | Český Krumlov">
+  <meta property="og:description" content="PRD, DoD and project information.">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-500-normal.woff2">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add("js")
+  </script>
+</head>
+
+<body>
+  <div class="teaching-notice">Student project used for teaching purpose only</div>
+  <!-- 1. SKIP LINK (accessibility) -->
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 2. HEADER: logo, navigation and palette -->
+  <header class="top"><a class="brand" href="index.html">Český Krumlov</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="products.html">Local products</a></li>
+        <li><a href="visit.html">Plan your visit</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+      <div class="hdr-r"><label class="sr" for="palette">Colour palette</label><select id="palette">
+          <option value="cream">Cream</option>
+          <option value="rose">Rose</option>
+          <option value="sage">Sage</option>
+          <option value="midnight">Midnight</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+  <!-- 3. MAIN CONTENT -->
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap"><span class="script">The project</span>
+        <h1>About</h1>
+        <p class="lead">A student project created for teaching purposes only in the course Internet
+          Technologies – Client Side.</p>
+      </div>
+    </div>
+    <section class="sec">
+      <div class="wrap two">
+        <!-- PRD -->
+        <div>
+          <h2>PRD (summary)</h2>
+          <ul class="ticks">
+            <li>Present the town to tourists</li>
+            <li>Showcase local products and services</li>
+            <li>Fully responsive, accessible (WCAG 2.2 AA target)</li>
+          </ul>
+        </div>
+        <!-- DoD -->
+        <div>
+          <h2>Definition of Done</h2>
+          <ul class="ticks">
+            <li>Valid HTML5 and CSS3</li>
+            <li>Mobile, tablet and desktop layouts tested</li>
+            <li>No accessibility errors in automated checks</li>
+            <li>Page speed checked and recorded</li>
+            <li>Sources cited per ISO 690</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Next semester -->
+    <section class="sec alt">
+      <div class="wrap head">
+        <h2>Prepared for next semester</h2>
+        <p>Server-side backend, AJAX (the contact form already uses async code) and third-party APIs (weather,
+          maps).</p>
+      </div>
+    </section>
+  </main>
+  <!-- 4. FOOTER: authors, links and ISO 690 sources -->
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="logo">Český Krumlov</p>
+          <p>Authors: SHAJI JOB | HEIDARI MEHDI | MD ABU SUFIAN | RUHA<br>Course: Internet
+            Technologies – Client Side, CZU Prague.</p>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="products.html">Local products</a></li>
+            <li><a href="visit.html">Plan your visit</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- 5. JAVASCRIPT -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

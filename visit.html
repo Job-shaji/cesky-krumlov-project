@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="cream">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan your visit | Český Krumlov</title>
+  <meta name="description" content="Map, travel info and contact for Český Krumlov.">
+  <link rel="canonical" href="https://job-shaji.github.io/-esk-Krumlov-Project/visit.html">
+  <meta property="og:title" content="Plan your visit | Český Krumlov">
+  <meta property="og:description" content="Map, travel info and contact for Český Krumlov.">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-ext-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-latin-500-normal.woff2">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add("js")
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+</head>
+
+<body>
+  <div class="teaching-notice">Student project used for teaching purpose only</div>
+  <!-- 1. SKIP LINK (accessibility) -->
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 2. HEADER: logo, navigation and palette -->
+  <header class="top"><a class="brand" href="index.html">Český Krumlov</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="products.html">Local products</a></li>
+        <li><a href="visit.html" aria-current="page">Plan your visit</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="hdr-r"><label class="sr" for="palette">Colour palette</label><select id="palette">
+          <option value="cream">Cream</option>
+          <option value="rose">Rose</option>
+          <option value="sage">Sage</option>
+          <option value="midnight">Midnight</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+  <!-- 3. MAIN CONTENT -->
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap"><span class="script">Come along</span>
+        <h1>Plan your visit</h1>
+        <p class="lead">Find your way around the town.</p>
+      </div>
+    </div>
+    <section class="sec">
+      <div class="wrap">
+        <!-- Interactive map (Leaflet) -->
+        <div id="map" role="region" aria-label="Interactive map of Český Krumlov"></div>
+        <p class="small">Marker positions are approximate. Map data © OpenStreetMap contributors.</p>
+        <div class="two" style="margin-top:3rem">
+          <!-- Travel information -->
+          <div>
+            <h2>Getting there</h2>
+            <p>Direct buses run from Prague (Florenc) in roughly three hours; trains need a change at České
+              Budějovice. Check current timetables before travelling.</p>
+          </div>
+          <!-- Contact form (prototype, ready for AJAX) -->
+          <div>
+            <h2>Contact form (prototype)</h2>
+            <form id="cf" novalidate><label for="nm">Name</label><input id="nm" name="nm" required
+                autocomplete="name"><label for="em">Email</label><input id="em" name="em" type="email"
+                required autocomplete="email"><label for="ms">Message</label><textarea id="ms" name="ms"
+                rows="4" required></textarea><button class="btn" type="submit">Send</button>
+              <p id="st" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- 4. FOOTER: authors, links and ISO 690 sources -->
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="logo">Český Krumlov</p>
+          <p>Authors: SHAJI JOB | HEIDARI MEHDI | MD ABU SUFIAN | RUHA<br>Course: Internet
+            Technologies – Client Side, CZU Prague.</p>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="products.html">Local products</a></li>
+            <li><a href="visit.html">Plan your visit</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- 5. JAVASCRIPT -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
