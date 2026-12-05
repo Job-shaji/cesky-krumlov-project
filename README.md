@@ -13,7 +13,7 @@
 > **Student project, used for teaching only.**
 > Course: Internet Technologies – Client Side (Winter semester), Czech University of Life Sciences Prague (CZU).
 
-**Live demo:** https://YOUR-USER.github.io/cesky-krumlov/ · **Part 1:** `Krumlov_Part1_Project_Analysis_and_Wireframes.docx` · **Part 2:** `Krumlov_Part2_Realisation.docx`
+**Live demo:** https://Mehdi-Heidari-X777.github.io/cesky-krumlov-project/ · **Part 1:** `Krumlov_Part1_Project_Analysis_and_Wireframes.docx` · **Part 2:** `Krumlov_Part2_Realisation.docx`
 
 ## Table of contents
 
@@ -283,16 +283,16 @@ First time:
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git init && git add . && git commit -m "Initial version" && git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/cesky-krumlov.git
+git remote add origin https://github.com/Mehdi-Heidari-X777/cesky-krumlov-project.git
 git push -u origin main
 ```
 
 Then **Settings → Pages** → Deploy from a branch, `main`, `/ (root)`.
-Site: `https://YOUR-USERNAME.github.io/cesky-krumlov/`.
+Site: `https://Mehdi-Heidari-X777.github.io/cesky-krumlov-project/`.
 
 Later: `git add . && git commit -m "What changed" && git push`.
 
-Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitemap.xml`).
+Canonical links, `sitemap.xml` and `robots.txt` already use `https://Mehdi-Heidari-X777.github.io/cesky-krumlov-project/`.
 
 ## 16. Sources and image credits
 
@@ -318,6 +318,6 @@ Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitem
 - [x] WAVE-equivalent run logged (axe-core CLI, WCAG 2.2 AA) — **0 errors**
 - [x] Speed check recorded (Lighthouse table)
 - [x] Sources cited per ISO 690 (all images credited)
-- [ ] Replace `YOUR-USER` placeholders with the real GitHub username/repo
+- [x] Replace `YOUR-USER` placeholders with the real GitHub username/repo
 - [x] Image credits complete in `images/CREDITS.md`
 - [ ] ZIP under 50 MB for Moodle
