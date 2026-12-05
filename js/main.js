@@ -102,13 +102,14 @@
 
   // ===== 7. LIGHTBOX GALLERY =====
   const lb = $("#lb");
+  const showImage = source => {
+    if (!lb) return;
+    const big = $("img", lb);
+    big.src = source.currentSrc || source.src;
+    big.alt = source.alt;
+    lb.showModal();
+  };
   if (lb) {
-    const showImage = source => {
-      const big = $("img", lb);
-      big.src = source.currentSrc || source.src;
-      big.alt = source.alt;
-      lb.showModal();
-    };
     $$(".thumb").forEach(t => t.addEventListener("click", () => {
       showImage($("img", t));
     }));
@@ -142,6 +143,40 @@
     st.textContent = "Sending…";
     try { await new Promise(r => setTimeout(r, 600)); st.textContent = "Thank you! (prototype, nothing was sent)"; form.reset(); }
     catch (x) { st.textContent = "Error, please try again."; }
+  });
+
+  // ===== 10. CARD CAROUSEL (browse several photos in a card) =====
+  $$(".carousel").forEach(car => {
+    const slides = $$(".carousel-slide", car);
+    const dots = $$(".carousel-dot", car);
+    const prev = $(".carousel-prev", car);
+    const next = $(".carousel-next", car);
+    let index = 0;
+    const show = i => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle("is-active", k === index);
+        s.setAttribute("aria-hidden", k === index ? "false" : "true");
+        s.tabIndex = k === index ? 0 : -1;
+      });
+      dots.forEach((d, k) => {
+        d.classList.toggle("is-active", k === index);
+        if (k === index) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+    };
+    if (prev) prev.addEventListener("click", () => show(index - 1));
+    if (next) next.addEventListener("click", () => show(index + 1));
+    dots.forEach((d, k) => d.addEventListener("click", () => show(k)));
+    slides.forEach(s => {
+      s.addEventListener("click", () => showImage($("img", s)));
+      s.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showImage($("img", s)); }
+        else if (event.key === "ArrowLeft") show(index - 1);
+        else if (event.key === "ArrowRight") show(index + 1);
+      });
+    });
+    show(0);
   });
 
 })();

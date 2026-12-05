@@ -1,4 +1,5 @@
 /* Ambient WebGL particles (Three.js) — subtle depth for the hero and page headers.
+   Modes (set with data-fx on a <div class="fx"> host):
    - "hero"   : warm, glowing specks drifting up over the dark hero photo (additive blend)
    - "accent" : quiet accent-coloured specks over the light page headers (normal blend)
    Graceful degradation: if the CDN or WebGL is unavailable, the site renders normally.
@@ -13,9 +14,12 @@ function boot() {
   import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")
     .then((THREE) => {
       const sprite = makeSprite(THREE);
-      HOSTS.forEach((host) => createEffect(THREE, host, sprite, reduced));
+      HOSTS.forEach((host) => {
+        if (host.dataset.fx === "aurora") createAurora(THREE, host, reduced);
+        else createEffect(THREE, host, sprite, reduced);
+      });
     })
-    .catch((err) => console.warn("Three.js unavailable, ambient particles skipped.", err));
+    .catch((err) => console.warn("Three.js unavailable, ambient effects skipped.", err));
 }
 
 // Soft round glow used as the particle sprite.
@@ -43,20 +47,12 @@ function accent(THREE) {
   return parseColor(THREE, getComputedStyle(document.documentElement).getPropertyValue("--accent").trim());
 }
 
-function createEffect(THREE, host, sprite, reduced) {
-  const light = host.dataset.fx === "hero"; // light particles on a dark background
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "low-power" });
-  } catch (err) {
-    console.warn("WebGL not available, ambient particles skipped.", err);
-    return;
-  }
-
+// Shared renderer + orthographic camera setup, appended to the host element.
+function makeRenderer(THREE, host) {
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "low-power" });
   const canvas = renderer.domElement;
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(1); // soft sprites: keep sizes in CSS pixels for a light footprint
+  renderer.setPixelRatio(1); // soft sprites: sizes stay in CSS pixels for a light footprint
   canvas.style.position = "absolute";
   canvas.style.inset = "0";
   canvas.style.width = "100%";
@@ -65,12 +61,30 @@ function createEffect(THREE, host, sprite, reduced) {
   canvas.setAttribute("aria-hidden", "true");
   host.appendChild(canvas);
 
-  let w = host.clientWidth || innerWidth;
-  let h = host.clientHeight || innerHeight;
+  const w = host.clientWidth || innerWidth;
+  const h = host.clientHeight || innerHeight;
   renderer.setSize(w, h, false);
 
   const camera = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, -1000, 1000);
   camera.position.z = 100;
+
+  return { renderer, camera, w, h };
+}
+
+// ===== "hero" / "accent" : drifting, gently swaying specks =====
+function createEffect(THREE, host, sprite, reduced) {
+  const light = host.dataset.fx === "hero"; // light particles on a dark background
+
+  let fx;
+  try {
+    fx = makeRenderer(THREE, host);
+  } catch (err) {
+    console.warn("WebGL not available, ambient particles skipped.", err);
+    return;
+  }
+  const { renderer, camera } = fx;
+  let w = fx.w;
+  let h = fx.h;
 
   const scene = new THREE.Scene();
   const group = new THREE.Group();
@@ -109,8 +123,7 @@ function createEffect(THREE, host, sprite, reduced) {
     blending: light ? THREE.AdditiveBlending : THREE.NormalBlending,
   });
 
-  const points = new THREE.Points(geometry, material);
-  group.add(points);
+  group.add(new THREE.Points(geometry, material));
 
   const setColors = (base) => {
     for (let i = 0; i < count; i++) {
@@ -124,11 +137,9 @@ function createEffect(THREE, host, sprite, reduced) {
 
   setColors(light ? parseColor(THREE, "#ffd9a6") : accent(THREE));
 
-  // Keep the accent particles in step with the palette switcher.
   const palette = document.querySelector("#palette");
   if (palette && !light) palette.addEventListener("change", () => setColors(accent(THREE)));
 
-  // Gentle mouse parallax (smoothed each frame).
   let mx = 0, my = 0, tx = 0, ty = 0;
   const onMove = (e) => {
     const r = host.getBoundingClientRect();
@@ -195,4 +206,95 @@ function createEffect(THREE, host, sprite, reduced) {
   } else {
     render();
   }
+}
+
+// ===== "aurora" : soft flowing colour wash behind a section =====
+function createAurora(THREE, host, reduced) {
+  let fx;
+  try {
+    fx = makeRenderer(THREE, host);
+  } catch (err) {
+    console.warn("WebGL not available, aurora skipped.", err);
+    return;
+  }
+  const { renderer, camera } = fx;
+
+  const scene = new THREE.Scene();
+  const geometry = new THREE.PlaneGeometry(2, 2);
+  const colors = auroraColors(THREE);
+  const material = new THREE.ShaderMaterial({
+    vertexShader: `varying vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform float uTime;
+      uniform vec3 uA;
+      uniform vec3 uB;
+      uniform vec3 uC;
+      void main() {
+        vec2 p = vUv;
+        float t = uTime * 0.12;
+        vec2 c1 = vec2(0.5 + 0.30 * sin(t), 0.5 + 0.26 * cos(t * 0.8));
+        vec2 c2 = vec2(0.5 + 0.34 * cos(t * 0.7 + 2.0), 0.5 + 0.32 * sin(t * 0.9 + 1.0));
+        vec2 c3 = vec2(0.5 + 0.28 * sin(t * 0.6 + 4.0), 0.5 + 0.28 * cos(t * 1.1 + 3.0));
+        float d1 = 1.0 - smoothstep(0.0, 0.85, length(p - c1));
+        float d2 = 1.0 - smoothstep(0.0, 0.85, length(p - c2));
+        float d3 = 1.0 - smoothstep(0.0, 0.85, length(p - c3));
+        vec3 col = uA * d1 + uB * d2 + uC * d3;
+        col = mix(col, vec3(1.0), 0.3);
+        gl_FragColor = vec4(col, 0.45);
+      }
+    `,
+    uniforms: {
+      uTime: { value: 0 },
+      uA: { value: colors.a },
+      uB: { value: colors.b },
+      uC: { value: colors.c },
+    },
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+
+  const palette = document.querySelector("#palette");
+  if (palette) palette.addEventListener("change", () => {
+    const next = auroraColors(THREE);
+    material.uniforms.uA.value = next.a;
+    material.uniforms.uB.value = next.b;
+    material.uniforms.uC.value = next.c;
+  });
+
+  const clock = new THREE.Clock();
+  let raf = 0;
+
+  const render = () => {
+    raf = requestAnimationFrame(render);
+    material.uniforms.uTime.value = clock.getElapsedTime();
+    renderer.render(scene, camera);
+  };
+
+  const onResize = () => {
+    renderer.setSize(host.clientWidth || innerWidth, host.clientHeight || innerHeight, false);
+  };
+  addEventListener("resize", onResize, { passive: true });
+
+  const onVisibility = () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else if (!reduced) raf = requestAnimationFrame(render);
+  };
+  addEventListener("visibilitychange", onVisibility);
+
+  if (reduced) renderer.render(scene, camera);
+  else render();
+}
+
+function auroraColors(THREE) {
+  return {
+    a: accent(THREE),
+    b: parseColor(THREE, "#e6b45c"),
+    c: parseColor(THREE, "#3aa0a0"),
+  };
 }
