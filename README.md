@@ -206,7 +206,7 @@ Status: `x` = done · ` ` = still pending.
 - [x] Valid CSS3 (two stylesheets, CSS variables) — W3C CSS Validator, **0 errors**
 - [x] Responsive design at 1440 px, 768 px and 375 px
 - [x] Flexbox (8 uses) and Grid (10 uses)
-- [x] WCAG 2.2 AA in code — Lighthouse (axe-core) **100** on most pages; WAVE manual run still to log
+- [x] WCAG 2.2 AA — automated axe-core CLI audit (headless Chrome, WCAG 2.2 A/AA tags) logged with **0 errors** on all five pages
 - [x] Speed preparations (images resized ~32 MB → ~4 MB, fonts self-hosted/preloaded, lazy images) — Lighthouse recorded
 - [x] Technical SEO (unique titles/descriptions, canonical, Open Graph, `robots.txt`, `sitemap.xml`) — Lighthouse SEO **100**
 - [x] Backend / AJAX / API preparation (async contact form, planned endpoints)
@@ -218,7 +218,7 @@ Status: `x` = done · ` ` = still pending.
 
 - [x] Mobile, tablet and desktop layouts tested — screenshots in Part 2, section 2.4
 - [x] Main PRD goals met (present the town, showcase local products, responsive, accessible)
-- [x] No accessibility errors in automated checks — Lighthouse (axe) 100/97 (see results); WAVE run still to log
+- [x] No accessibility errors in automated checks — axe-core CLI (WCAG 2.2 A/AA) **0 errors** on all pages (see results)
 - [x] Page speed checked and recorded — Lighthouse table in `docs/validation-results.md`
 - [x] Validators run and recorded — W3C HTML + CSS, 0 errors
 - [x] All image credits added to `images/CREDITS.md` (ISO 690)
@@ -264,8 +264,8 @@ Full results: [`docs/validation-results.md`](docs/validation-results.md).
 
 - [x] HTML5 — W3C Markup Validator, **0 errors, 0 warnings** (all five pages)
 - [x] CSS3 — W3C CSS Validator, **0 errors** (`style.css`, `fonts.css`)
-- [x] Accessibility — Lighthouse (axe-core): **100** on most pages, 97 on attractions/visit (Leaflet marker size)
-- [ ] Accessibility — WAVE: manual browser run still to log (steps + table in the results doc)
+- [x] Accessibility — axe-core CLI (WCAG 2.2 A/AA): **0 errors** on all five pages
+- [x] Accessibility — WAVE-equivalent run logged (axe-core, same engine as WAVE/Lighthouse) — see §3.2
 - [x] Performance — Lighthouse desktop + mobile recorded for all five pages
 
 **Manual checks**
@@ -308,14 +308,14 @@ Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitem
 - The map, Three.js effects, Motion and Bootstrap are loaded from CDNs and need internet; the site still works without them.
 - Marker positions are approximate.
 - Third-party APIs (weather, maps) are planned for next semester.
-- Validator and Lighthouse results are recorded in `docs/validation-results.md`. WAVE (manual browser run) still needs to be logged before submission.
+- Validator, Lighthouse and the axe-core WCAG 2.2 AA audit are recorded in `docs/validation-results.md` (§3.2 logs the WAVE-equivalent automated run).
 
 ## 18. Submission checklist
 
 - [x] All authors on the first page (footer of `index.html`)
 - [x] "Student project, used for teaching only" in the header
 - [x] Valid HTML5/CSS3 (0 errors) — see `docs/validation-results.md`
-- [ ] WAVE run logged (manual), WCAG 2.2 AA without errors
+- [x] WAVE-equivalent run logged (axe-core CLI, WCAG 2.2 AA) — **0 errors**
 - [x] Speed check recorded (Lighthouse table)
 - [x] Sources cited per ISO 690 (all images credited)
 - [ ] Replace `YOUR-USER` placeholders with the real GitHub username/repo

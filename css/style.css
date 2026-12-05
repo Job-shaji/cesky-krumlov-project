@@ -233,6 +233,9 @@ dialog::backdrop { background: rgba(15, 10, 5, .8); }
 
 /* ===== 13. MAP, LISTS, FORM ===== */
 #map { height: 26rem; border-radius: .6rem; border: 1px solid var(--line); }
+.ck-pin { background: none; border: none; }
+.ck-pin-core { display: block; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); transition: transform .15s ease; }
+.ck-pin:hover .ck-pin-core, .ck-pin:focus-visible .ck-pin-core { transform: scale(1.15); }
 .small { font-size: .8rem; color: var(--mut); }
 .ticks { padding: 0; list-style: none; }
 .ticks li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
