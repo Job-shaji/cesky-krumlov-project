@@ -212,7 +212,7 @@ Status: `x` = done · ` ` = still pending.
 - [x] Backend / AJAX / API preparation (async contact form, planned endpoints)
 - [x] Authors on the first page
 - [x] "Student project, used for teaching only" banner on every page
-- [ ] Sources cited per ISO 690 (only `eggenberg.jpg` credited so far)
+- [x] Sources cited per ISO 690 (all photos in `images/CREDITS.md`)
 
 **Definition of Done**
 
@@ -221,7 +221,7 @@ Status: `x` = done · ` ` = still pending.
 - [x] No accessibility errors in automated checks — Lighthouse (axe) 100/97 (see results); WAVE run still to log
 - [x] Page speed checked and recorded — Lighthouse table in `docs/validation-results.md`
 - [x] Validators run and recorded — W3C HTML + CSS, 0 errors
-- [ ] Remaining image credits added to `images/CREDITS.md`
+- [x] All image credits added to `images/CREDITS.md` (ISO 690)
 
 ## 12. Folder structure
 
@@ -297,8 +297,7 @@ Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitem
 ## 16. Sources and image credits
 
 - Image sources and licences are listed in [`images/CREDITS.md`](images/CREDITS.md) (ISO 690).
-  `eggenberg.jpg` is credited (CC BY-SA 4.0); the remaining photos still need their author,
-  licence and source URL filled in (see the "How to complete" note in that file).
+  All photos are credited with author, licence and a Wikimedia Commons source URL.
 - Fonts are self-hosted in `fonts/` (SIL Open Font Licence) — no external font requests.
 - This design is inspired by the editorial travel-blog style of a reference site; all code, text and layout here are original.
 
@@ -309,7 +308,7 @@ Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitem
 - The map, Three.js effects, Motion and Bootstrap are loaded from CDNs and need internet; the site still works without them.
 - Marker positions are approximate.
 - Third-party APIs (weather, maps) are planned for next semester.
-- Validator and Lighthouse results are recorded in `docs/validation-results.md`. WAVE (manual browser run) and the remaining image credits still need to be filled in before submission.
+- Validator and Lighthouse results are recorded in `docs/validation-results.md`. WAVE (manual browser run) still needs to be logged before submission.
 
 ## 18. Submission checklist
 
@@ -318,7 +317,7 @@ Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitem
 - [x] Valid HTML5/CSS3 (0 errors) — see `docs/validation-results.md`
 - [ ] WAVE run logged (manual), WCAG 2.2 AA without errors
 - [x] Speed check recorded (Lighthouse table)
-- [ ] Sources cited per ISO 690 (image credits pending)
+- [x] Sources cited per ISO 690 (all images credited)
 - [ ] Replace `YOUR-USER` placeholders with the real GitHub username/repo
-- [ ] Fill in remaining image credits in `images/CREDITS.md`
+- [x] Image credits complete in `images/CREDITS.md`
 - [ ] ZIP under 50 MB for Moodle
