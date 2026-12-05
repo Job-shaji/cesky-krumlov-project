@@ -75,6 +75,11 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .hero-control:focus-visible { outline-color: #fff; }
 .fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero .fx { z-index: 2; }
+.hero-slides { will-change: transform; }
+.fx-cats, .fx-quote { position: relative; }
+.fx-cats .fx { z-index: 1; }
+.fx-quote .fx { z-index: 0; }
+.fx-quote .wrap { position: relative; z-index: 1; }
 
 /* ===== 5. SECTIONS ===== */
 .sec { padding: 6rem 0; }
