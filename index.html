@@ -56,6 +56,7 @@
         <figure class="ph slide" data-img="hero-2" aria-hidden="true">
             <img src="images/hero-2.jpg" alt="" width="1600" height="900"></figure>
       </div>
+      <div class="fx" data-fx="hero" aria-hidden="true"></div>
       <div class="hero-in"><span class="script">Welcome to</span>
         <h1>Český Krumlov</h1>
         <p>A fairy-tale town on the Vltava with a castle, crafts, beer and wild Šumava nature on its doorstep.
@@ -89,7 +90,8 @@
       </div>
     </section>
     <!-- Categories -->
-    <section class="sec alt">
+    <section class="sec alt fx-cats">
+      <div class="fx" data-fx="cats" aria-hidden="true"></div>
       <div class="wrap">
         <div class="head reveal"><span class="script">Discover</span>
           <h2>Explore by interest</h2>
@@ -116,7 +118,8 @@
       </div>
     </section>
     <!-- Quote with background photo -->
-    <section class="quote">
+    <section class="quote fx-quote">
+      <div class="fx" data-fx="quote" aria-hidden="true"></div>
       <figure class="ph" data-img="quote"><img src="images/quote.jpg" alt=""
           loading="lazy" width="800" height="533"></figure>
       <div class="wrap reveal"><span class="script" style="color:#f3d9bd">Český Krumlov</span>
@@ -176,37 +179,24 @@
         <div class="head reveal">
           <h2>Gallery</h2>
         </div>
-        <div class="strip"><button class="thumb" aria-label="Open Krumlov Castle">
-            <figure class="ph" data-img="castle">
-              <img src="images/castle.jpg" alt="Krumlov Castle"loading="lazy" width="800" height="533">
-            </figure>
+        <div class="strip">
+          <button class="thumb" aria-label="Open Krumlov Castle">
+            <span class="ph" data-img="castle"><img src="images/castle.jpg" alt="Krumlov Castle" loading="lazy" width="800" height="533"></span>
           </button>
           <button class="thumb" aria-label="Open Old Town (UNESCO)">
-            <figure class="ph" data-img="old-town">
-              <img src="images/old-town.jpg" alt="Old Town (UNESCO)" loading="lazy" width="800" height="533">
-                </figure>
+            <span class="ph" data-img="old-town"><img src="images/old-town.jpg" alt="Old Town (UNESCO)" loading="lazy" width="800" height="533"></span>
           </button>
           <button class="thumb" aria-label="Open Vltava rafting">
-            <figure class="ph" data-img="river">
-              <img src="images/river.jpg" alt="Vltava rafting" loading="lazy" width="800" height="533">
-            </figure>
+            <span class="ph" data-img="river"><img src="images/river.jpg" alt="Vltava rafting" loading="lazy" width="800" height="533"></span>
           </button>
           <button class="thumb" aria-label="Open Revolving Auditorium">
-            <figure class="ph" data-img="theatre">
-              <img src="images/theatre.jpg" alt="Revolving Auditorium" loading="lazy" width="800" height="533">
-            </figure>
+            <span class="ph" data-img="theatre"><img src="images/theatre.jpg" alt="Revolving Auditorium" loading="lazy" width="800" height="533"></span>
           </button>
           <button class="thumb" aria-label="Open Egon Schiele Art Centrum">
-            <figure class="ph" data-img="schiele">
-              <img src="images/schiele.jpg" alt="Egon Schiele Art Centrum"
-                loading="lazy" width="800" height="533">
-            </figure>
+            <span class="ph" data-img="schiele"><img src="images/schiele.jpg" alt="Egon Schiele Art Centrum" loading="lazy" width="800" height="533"></span>
           </button>
           <button class="thumb" aria-label="Open Eggenberg Brewery">
-            <figure class="ph" data-img="brewery">
-              <img src="images/brewery.jpg" alt="Eggenberg Brewery"
-                loading="lazy" width="800" height="533">
-            </figure>
+            <span class="ph" data-img="brewery"><img src="images/brewery.jpg" alt="Eggenberg Brewery" loading="lazy" width="800" height="533"></span>
           </button>
         </div>
         <dialog id="lb" aria-label="Image viewer"><img alt=""><br><button class="btn" id="lbx">Close</button>
@@ -237,6 +227,7 @@
   </footer>
   <!-- 5. JAVASCRIPT -->
   <script src="js/main.js"></script>
+  <script type="module" src="js/three-fx.js"></script>
 </body>
 
 </html>

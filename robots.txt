@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR-USER.github.io/cesky-krumlov/sitemap.xml

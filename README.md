@@ -16,7 +16,7 @@ A modern, responsive website presenting **Český Krumlov** (South Bohemia, UNES
 
 ## 3. Design and technologies
 Warm editorial style: full-width photo slideshow, serif headings (Newsreader), clean text (Poppins), handwritten accents (Waterfall), calm colours with four switchable palettes (Cream, Rose, Sage, Midnight).
-HTML5 + WAI-ARIA · CSS3 (Flex, Grid, variables) · vanilla JavaScript · Leaflet/OpenStreetMap · GitHub Pages.
+HTML5 + WAI-ARIA · CSS3 (Flex, Grid, variables) · vanilla JavaScript · Three.js (subtle ambient particles) · Leaflet/OpenStreetMap · GitHub Pages.
 Fonts are self-hosted in `fonts/` (SIL Open Font Licence), so there are no external font requests. Latin and Latin-Extended subsets are mapped explicitly for consistent Czech glyphs and preloaded for first paint.
 Motion is gentle: crossfading slideshow with zoom, fade-in text, "curtain" photo reveal, animated counters, sliding mobile menu. Entry transitions are tuned to finish sooner, and reduced-motion preferences are respected.
 This design is inspired by the editorial travel-blog style of the reference site; all code, text and layout here are original.
