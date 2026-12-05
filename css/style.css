@@ -152,12 +152,12 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 /* ===== 11. GALLERY STRIP ===== */
 .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
 .thumb { padding: 0; border: 0; background: none; border-radius: .4rem; overflow: hidden; aspect-ratio: 1; }
-.thumb .ph { aspect-ratio: 1; height: 100%; }
+.thumb .ph { display: block; aspect-ratio: 1; height: 100%; }
 .thumb:hover img { scale: 1.1; }
 
 /* ===== 12. FILTERS AND LIGHTBOX ===== */
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
-.chip { padding: .4rem 1.3rem; border: 1px solid var(--line); border-radius: 99rem; background: none; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; transition: background .3s, color .3s; }
+.chip { scroll-margin-top: calc(var(--notice-height) + 4.5rem); padding: .4rem 1.3rem; border: 1px solid var(--line); border-radius: 99rem; background: none; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; transition: background .3s, color .3s; }
 .chip:hover { border-color: var(--accent); }
 .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on); }
 dialog { max-width: min(92vw, 60rem); padding: 3rem 1rem 1rem; border: 0; border-radius: .8rem; background: var(--bg); color: var(--ink); }

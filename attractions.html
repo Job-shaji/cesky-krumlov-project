@@ -58,12 +58,13 @@
       <div class="fx" data-fx="aurora" aria-hidden="true"></div>
       <div class="wrap">
         <!-- Filter buttons -->
-        <div class="filters" role="group" aria-label="Filter attractions"><button class="chip on" data-f="all"
-            aria-pressed="true">All</button><button class="chip" data-f="history"
-            aria-pressed="false">History</button><button class="chip" data-f="culture"
-            aria-pressed="false">Culture</button><button class="chip" data-f="nature"
-            aria-pressed="false">Nature</button><button class="chip" data-f="food"
-            aria-pressed="false">Food</button></div>
+        <div class="filters" role="group" aria-label="Filter attractions">
+          <button class="chip on" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" data-f="history" id="history" aria-pressed="false">History</button>
+          <button class="chip" data-f="culture" id="culture" aria-pressed="false">Culture</button>
+          <button class="chip" data-f="nature" id="nature" aria-pressed="false">Nature</button>
+          <button class="chip" data-f="food" id="food" aria-pressed="false">Food</button>
+        </div>
         <!-- Attraction cards (data-cat is used by the filter) -->
         <div class="grid" id="list" aria-live="polite">
           <article class="story reveal" data-cat="history">
@@ -153,31 +154,32 @@
     <section class="sec alt">
       <div class="wrap">
         <h2>Gallery</h2>
-        <div class="strip"><button class="thumb" aria-label="Open Krumlov Castle">
-            <figure class="ph" data-img="castle"><img src="images/castle.jpg" alt="Krumlov Castle"
-                loading="lazy" width="800" height="533"></figure>
-          </button><button class="thumb" aria-label="Open Old Town (UNESCO)">
-            <figure class="ph" data-img="old-town"><img src="images/old-town.jpg" alt="Old Town (UNESCO)"
-                loading="lazy" width="800" height="533"></figure>
-          </button><button class="thumb" aria-label="Open Vltava rafting">
-            <figure class="ph" data-img="river"><img src="images/river.jpg" alt="Vltava rafting"
-                loading="lazy" width="800" height="533"></figure>
-          </button><button class="thumb" aria-label="Open Revolving Auditorium">
-            <figure class="ph" data-img="theatre"><img src="images/theatre.jpg" alt="Revolving Auditorium"
-                loading="lazy" width="800" height="533"></figure>
-          </button>          <button class="thumb" aria-label="Open Egon Schiele Art Centrum">
-            <figure class="ph" data-img="schiele"><img src="images/schiele.jpg" alt="Egon Schiele Art Centrum"
-                loading="lazy" width="800" height="533"></figure>
-          </button><button class="thumb" aria-label="Open Eggenberg Brewery">
-            <figure class="ph" data-img="brewery"><img src="images/brewery.jpg" alt="Eggenberg Brewery"
-                loading="lazy" width="800" height="533"></figure>
-          </button><button class="thumb" aria-label="Open Beer and pub culture">
-            <figure class="ph" data-img="beer"><img src="images/beer.jpg" alt="Beer and pub culture"
-                loading="lazy" width="800" height="533"></figure>
-          </button><button class="thumb" aria-label="Open Local honey and farm food">
-            <figure class="ph" data-img="honey"><img src="images/honey.jpg" alt="Local honey and farm food"
-                loading="lazy" width="800" height="533"></figure>
-          </button></div>
+        <div class="strip">
+          <button class="thumb" aria-label="Open Krumlov Castle">
+            <span class="ph" data-img="castle"><img src="images/castle.jpg" alt="Krumlov Castle" loading="lazy" width="800" height="533"></span>
+          </button>
+          <button class="thumb" aria-label="Open Old Town (UNESCO)">
+            <span class="ph" data-img="old-town"><img src="images/old-town.jpg" alt="Old Town (UNESCO)" loading="lazy" width="800" height="533"></span>
+          </button>
+          <button class="thumb" aria-label="Open Vltava rafting">
+            <span class="ph" data-img="river"><img src="images/river.jpg" alt="Vltava rafting" loading="lazy" width="800" height="533"></span>
+          </button>
+          <button class="thumb" aria-label="Open Revolving Auditorium">
+            <span class="ph" data-img="theatre"><img src="images/theatre.jpg" alt="Revolving Auditorium" loading="lazy" width="800" height="533"></span>
+          </button>
+          <button class="thumb" aria-label="Open Egon Schiele Art Centrum">
+            <span class="ph" data-img="schiele"><img src="images/schiele.jpg" alt="Egon Schiele Art Centrum" loading="lazy" width="800" height="533"></span>
+          </button>
+          <button class="thumb" aria-label="Open Eggenberg Brewery">
+            <span class="ph" data-img="brewery"><img src="images/brewery.jpg" alt="Eggenberg Brewery" loading="lazy" width="800" height="533"></span>
+          </button>
+          <button class="thumb" aria-label="Open Beer and pub culture">
+            <span class="ph" data-img="beer"><img src="images/beer.jpg" alt="Beer and pub culture" loading="lazy" width="800" height="533"></span>
+          </button>
+          <button class="thumb" aria-label="Open Local honey and farm food">
+            <span class="ph" data-img="honey"><img src="images/honey.jpg" alt="Local honey and farm food" loading="lazy" width="800" height="533"></span>
+          </button>
+        </div>
         <dialog id="lb" aria-label="Image viewer">
           <button type="button" class="lb-close" id="lbx" aria-label="Close image viewer">&times;</button>
           <img alt="">
