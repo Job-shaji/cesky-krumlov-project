@@ -197,17 +197,18 @@ flowchart TD
 
 ## 11. Assignment requirements and DoD
 
-Status: `x` = checked in code/browser · ` ` = still to verify with an online tool.
+Results recorded in [`docs/validation-results.md`](docs/validation-results.md).
+Status: `x` = done · ` ` = still pending.
 
 **Assignment requirements**
 
-- [x] Valid HTML5 (semantic elements, one `h1` per page, `lang`, title/description) — verify with W3C Markup Validator
-- [x] Valid CSS3 (two stylesheets, CSS variables) — verify with W3C CSS Validator
+- [x] Valid HTML5 (semantic elements, one `h1` per page, `lang`, title/description) — W3C Markup Validator, **0 errors / 0 warnings**
+- [x] Valid CSS3 (two stylesheets, CSS variables) — W3C CSS Validator, **0 errors**
 - [x] Responsive design at 1440 px, 768 px and 375 px
 - [x] Flexbox (8 uses) and Grid (10 uses)
-- [x] WCAG 2.1 A in code (project aims at 2.2 AA) — verify with WAVE
-- [x] Speed preparations (images resized ~32 MB → ~4 MB, fonts self-hosted/preloaded, lazy images) — record Lighthouse
-- [x] Technical SEO (unique titles/descriptions, canonical, Open Graph, `robots.txt`, `sitemap.xml`)
+- [x] WCAG 2.2 AA in code — Lighthouse (axe-core) **100** on most pages; WAVE manual run still to log
+- [x] Speed preparations (images resized ~32 MB → ~4 MB, fonts self-hosted/preloaded, lazy images) — Lighthouse recorded
+- [x] Technical SEO (unique titles/descriptions, canonical, Open Graph, `robots.txt`, `sitemap.xml`) — Lighthouse SEO **100**
 - [x] Backend / AJAX / API preparation (async contact form, planned endpoints)
 - [x] Authors on the first page
 - [x] "Student project, used for teaching only" banner on every page
@@ -217,9 +218,9 @@ Status: `x` = checked in code/browser · ` ` = still to verify with an online to
 
 - [x] Mobile, tablet and desktop layouts tested — screenshots in Part 2, section 2.4
 - [x] Main PRD goals met (present the town, showcase local products, responsive, accessible)
-- [ ] No accessibility errors in automated checks (run WAVE)
-- [ ] Page speed checked and recorded (run Lighthouse)
-- [ ] Validators run and screenshots added (W3C HTML/CSS)
+- [x] No accessibility errors in automated checks — Lighthouse (axe) 100/97 (see results); WAVE run still to log
+- [x] Page speed checked and recorded — Lighthouse table in `docs/validation-results.md`
+- [x] Validators run and recorded — W3C HTML + CSS, 0 errors
 - [ ] Remaining image credits added to `images/CREDITS.md`
 
 ## 12. Folder structure
@@ -233,10 +234,13 @@ cesky-krumlov/
 ├── js/three-fx.js                         (ambient WebGL layer)
 ├── fonts/                                 self-hosted .woff2 files
 ├── images/                                photos + CREDITS.md
+├── docs/validation-results.md             (validator, WAVE + Lighthouse results)
+├── favicon.svg
 ├── robots.txt · sitemap.xml               (technical SEO)
 ├── Krumlov_Part1_Project_Analysis_and_Wireframes.docx
 ├── Krumlov_Part2_Realisation.docx
 ├── tools/prepare-images.sh
+├── tools/validate-html.mjs · validate-css.mjs
 └── README.md
 ```
 
@@ -254,12 +258,15 @@ or just open `index.html` directly in a browser.
 
 ## 14. Testing
 
+Full results: [`docs/validation-results.md`](docs/validation-results.md).
+
 **Automated checks**
 
-- [ ] HTML5 — W3C Markup Validator, 0 errors (all five pages)
-- [ ] CSS3 — W3C CSS Validator, 0 errors
-- [ ] Accessibility — WAVE, WCAG 2.2 AA, 0 errors
-- [ ] Performance — Lighthouse (desktop + mobile), record the loading time
+- [x] HTML5 — W3C Markup Validator, **0 errors, 0 warnings** (all five pages)
+- [x] CSS3 — W3C CSS Validator, **0 errors** (`style.css`, `fonts.css`)
+- [x] Accessibility — Lighthouse (axe-core): **100** on most pages, 97 on attractions/visit (Leaflet marker size)
+- [ ] Accessibility — WAVE: manual browser run still to log (steps + table in the results doc)
+- [x] Performance — Lighthouse desktop + mobile recorded for all five pages
 
 **Manual checks**
 
@@ -289,7 +296,9 @@ Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitem
 
 ## 16. Sources and image credits
 
-- Image sources and licences are listed in `images/CREDITS.md` (ISO 690). `eggenberg.jpg` is credited (CC BY-SA 4.0); the remaining photos still need entries.
+- Image sources and licences are listed in [`images/CREDITS.md`](images/CREDITS.md) (ISO 690).
+  `eggenberg.jpg` is credited (CC BY-SA 4.0); the remaining photos still need their author,
+  licence and source URL filled in (see the "How to complete" note in that file).
 - Fonts are self-hosted in `fonts/` (SIL Open Font Licence) — no external font requests.
 - This design is inspired by the editorial travel-blog style of a reference site; all code, text and layout here are original.
 
@@ -300,14 +309,16 @@ Replace `YOUR-USER` in the canonical links of the five HTML files (and in `sitem
 - The map, Three.js effects, Motion and Bootstrap are loaded from CDNs and need internet; the site still works without them.
 - Marker positions are approximate.
 - Third-party APIs (weather, maps) are planned for next semester.
-- Validator, WAVE and Lighthouse results, and the remaining image credits, must be added before submission.
+- Validator and Lighthouse results are recorded in `docs/validation-results.md`. WAVE (manual browser run) and the remaining image credits still need to be filled in before submission.
 
 ## 18. Submission checklist
 
-- [ ] All authors on the first page (footer of `index.html`)
-- [ ] "Student project, used for teaching only" in the header
-- [ ] Valid HTML5/CSS3, WCAG 2.2 AA without errors, three responsive levels tested
-- [ ] Speed check recorded, sources cited per ISO 690
+- [x] All authors on the first page (footer of `index.html`)
+- [x] "Student project, used for teaching only" in the header
+- [x] Valid HTML5/CSS3 (0 errors) — see `docs/validation-results.md`
+- [ ] WAVE run logged (manual), WCAG 2.2 AA without errors
+- [x] Speed check recorded (Lighthouse table)
+- [ ] Sources cited per ISO 690 (image credits pending)
 - [ ] Replace `YOUR-USER` placeholders with the real GitHub username/repo
 - [ ] Fill in remaining image credits in `images/CREDITS.md`
 - [ ] ZIP under 50 MB for Moodle

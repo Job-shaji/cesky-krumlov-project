@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Attractions | Český Krumlov</title>
   <meta name="description" content="Castle, old town, rafting and more in Český Krumlov.">
   <link rel="canonical" href="https://YOUR-USER.github.io/cesky-krumlov/attractions.html">
@@ -58,6 +59,7 @@
     <section class="sec aurora">
       <div class="fx" data-fx="aurora" aria-hidden="true"></div>
       <div class="wrap">
+        <h2 class="sr">All attractions</h2>
         <!-- Filter buttons -->
         <div class="filters" role="group" aria-label="Filter attractions">
           <button class="chip on" data-f="all" aria-pressed="true" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Show every attraction">All</button>
@@ -119,7 +121,7 @@
               </div>
               <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photo">‹</button>
               <button class="carousel-btn carousel-next" type="button" aria-label="Next photo">›</button>
-              <div class="carousel-dots" aria-label="Choose photo">
+              <div class="carousel-dots" role="group" aria-label="Choose photo">
                 <button class="carousel-dot is-active" type="button" aria-label="Photo 1" aria-current="true"></button>
                 <button class="carousel-dot" type="button" aria-label="Photo 2"></button>
                 <button class="carousel-dot" type="button" aria-label="Photo 3"></button>
@@ -183,7 +185,7 @@
         </div>
         <dialog id="lb" aria-label="Image viewer">
           <button type="button" class="lb-close" id="lbx" aria-label="Close image viewer">&times;</button>
-          <img alt="">
+          <img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         </dialog>
       </div>
     </section>
@@ -198,7 +200,7 @@
             Technologies – Client Side, CZU Prague.</p>
         </div>
         <div>
-          <h4>Quick links</h4>
+          <h3>Quick links</h3>
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="attractions.html">Attractions</a></li>
