@@ -141,7 +141,13 @@
     e.preventDefault(); const st = $("#st");
     if (!form.checkValidity()) { st.textContent = "Please fill in all fields with a valid email."; return; }
     st.textContent = "Sending…";
-    try { await new Promise(r => setTimeout(r, 600)); st.textContent = "Thank you! (prototype, nothing was sent)"; form.reset(); }
+    try {
+      await new Promise(r => setTimeout(r, 600));
+      st.textContent = "Thank you! (prototype, nothing was sent)";
+      const toastEl = $("#formToast");
+      if (toastEl && typeof bootstrap !== "undefined") bootstrap.Toast.getOrCreateInstance(toastEl).show();
+      form.reset();
+    }
     catch (x) { st.textContent = "Error, please try again."; }
   });
 
@@ -178,5 +184,10 @@
     });
     show(0);
   });
+
+  // ===== 11. BOOTSTRAP TOOLTIPS (filter chips + product cards) =====
+  if (typeof bootstrap !== "undefined") {
+    $$('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+  }
 
 })();
