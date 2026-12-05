@@ -183,6 +183,21 @@
       });
     });
     show(0);
+
+    // Auto-advance so the card feels alive; pauses on hover/focus and for
+    // users who prefer reduced motion.
+    if (!calm && slides.length > 1) {
+      let timer = setInterval(() => show(index + 1), 5000);
+      const pause = () => clearInterval(timer);
+      const resume = () => {
+        clearInterval(timer);
+        timer = setInterval(() => show(index + 1), 5000);
+      };
+      car.addEventListener("mouseenter", pause);
+      car.addEventListener("mouseleave", resume);
+      car.addEventListener("focusin", pause);
+      car.addEventListener("focusout", resume);
+    }
   });
 
   // ===== 11. BOOTSTRAP TOOLTIPS (filter chips + product cards) =====

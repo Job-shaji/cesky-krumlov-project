@@ -107,7 +107,15 @@ function makeSprite(THREE) {
   g.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(c);
+  const tex = new THREE.CanvasTexture(c);
+  // The shared sprite is drawn at ~1:1, so skip mipmaps and use linear
+  // filtering. This avoids the ANGLE (Chrome/Windows) "Offset overflows
+  // texture dimensions" warnings from texSubImage2D on point sprites.
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
 }
 
 function parseColor(THREE, hex) {
@@ -131,8 +139,8 @@ function makeRenderer(THREE, host) {
   canvas.setAttribute("aria-hidden", "true");
   host.appendChild(canvas);
 
-  const w = host.clientWidth || innerWidth;
-  const h = host.clientHeight || innerHeight;
+  const w = Math.max(1, Math.round(host.clientWidth || innerWidth));
+  const h = Math.max(1, Math.round(host.clientHeight || innerHeight));
   renderer.setSize(w, h, false);
 
   const camera = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, -1000, 1000);

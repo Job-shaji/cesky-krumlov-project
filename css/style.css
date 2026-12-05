@@ -78,7 +78,7 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .hero .slide.is-active { opacity: 1; }
 .hero .slide.is-active img { animation: hero-zoom 6s ease-out both; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(20, 14, 8, .35), rgba(20, 14, 8, .15) 40%, rgba(20, 14, 8, .65)); }
-.hero-in { position: absolute; z-index: 3; bottom: clamp(5.5rem, 11vh, 8rem); left: max(calc((100% - 72rem) / 2), 1.5rem); width: min(42rem, var(--w)); animation: hero-copy-in .6s ease-out both; }
+.hero-in { position: absolute; z-index: 3; bottom: clamp(5.5rem, 11vh, 8rem); left: max(calc((100% - 72rem) / 2), 1.5rem); width: min(42rem, var(--w)); animation: hero-copy-in .6s ease-out; }
 .hero-in > .script, .hero-in h1, .hero-in p { text-shadow: 0 0 3px rgba(255, 255, 255, .03); }
 .hero .script { color: #fff; font-size: clamp(3.2rem, 8vw, 6rem); }
 .hero h1 { max-width: 14ch; font-size: clamp(3rem, 9vw, 7rem); }
@@ -133,6 +133,44 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .cat a { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; padding: 1rem 1.2rem; color: #fff; text-decoration: none; font: 400 1.7rem/1.1 var(--serif); }
 .cat:hover img { scale: 1.08; }
 
+/* Card stack ("Explore by interest") — progressive enhancement: Motion adds
+   .is-stack and JS turns the category grid into a swipeable deck. Depth and
+   resting position are driven by the --i custom property set in JS. */
+.cats.is-stack { position: relative; display: block; height: clamp(24rem, 66vw, 40rem); max-width: 32rem; margin-inline: auto; }
+.cats.is-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: .6rem; }
+.cats.is-stack .cat {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  transform:
+    translate3d(var(--tx, 0px), var(--ty, 0px), 0)
+    rotate(var(--rot, 0deg))
+    scale(calc(1 - var(--i, 0) * 0.05));
+  box-shadow: 0 18px 40px -22px rgba(20, 14, 8, .38);
+}
+.cats.is-stack .cat:active { cursor: grabbing; }
+.cats.is-stack .cat[data-active="true"] { box-shadow: 0 30px 60px -26px rgba(20, 14, 8, .55); }
+.cats.is-stack .cat[data-active="true"]::before {
+  content: "Swipe  ·  tap to open";
+  position: absolute;
+  top: .9rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  background: rgba(20, 14, 8, .62);
+  color: #fff;
+  font: 500 .72rem/1.2 var(--sans);
+  letter-spacing: .05em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.cats.is-stack .cat a { cursor: pointer; }
+
 /* ===== 8. QUOTE / MISSION ===== */
 .quote { position: relative; isolation: isolate; padding: 9rem 0; text-align: center; color: #fff; background: #2a2118; overflow: hidden; }
 .quote .ph { position: absolute; inset: 0; z-index: -2; aspect-ratio: auto; }
@@ -158,6 +196,8 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .carousel-track, .carousel-slide { position: absolute; inset: 0; }
 .carousel-slide { opacity: 0; visibility: hidden; transition: opacity .55s ease, visibility .55s; cursor: zoom-in; }
 .carousel-slide.is-active { opacity: 1; visibility: visible; }
+.carousel-slide.is-active img { animation: carousel-zoom 6.5s ease-out both; }
+@keyframes carousel-zoom { from { scale: 1.02; } to { scale: 1.14; } }
 .carousel-btn { position: absolute; top: 50%; translate: 0 -50%; z-index: 3; display: grid; width: 2.2rem; height: 2.2rem; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(15, 10, 5, .42); color: #fff; font-size: 1.5rem; line-height: 1; transition: background .25s, scale .25s; }
 .carousel-btn:hover { background: rgba(15, 10, 5, .7); scale: 1.06; }
 .carousel-prev { left: .6rem; }
