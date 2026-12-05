@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Home | Český Krumlov</title>
   <meta name="description" content="Visit Český Krumlov: UNESCO castle town in South Bohemia.">
   <link rel="canonical" href="https://YOUR-USER.github.io/cesky-krumlov/index.html">
@@ -98,28 +99,28 @@
           <h2>Explore by interest</h2>
         </div>
         <div class="cats">
-          <article class="cat reveal"> <figure class="ph" data-img="old-town">
+          <div class="cat reveal"> <figure class="ph" data-img="old-town">
             <img src="images/old-town.jpg" alt="Old Town" loading="lazy" width="800" height="533"></figure><a
               href="attractions.html#history">History</a>
-          </article>
-          <article class="cat reveal"> <figure class="ph" data-img="theatre">
+          </div>
+          <div class="cat reveal"> <figure class="ph" data-img="theatre">
             <img src="images/theatre.jpg" alt="Theatre" loading="lazy"
                 width="800" height="533"></figure><a href="attractions.html#culture">Culture</a>
-          </article>
-          <article class="cat reveal"> <figure class="ph" data-img="sumava">
+          </div>
+          <div class="cat reveal"> <figure class="ph" data-img="sumava">
             <img src="images/sumava.jpg" alt="Šumava" loading="lazy"
                 width="800" height="533"></figure><a href="attractions.html#nature">Nature</a>
-          </article>
-          <article class="cat reveal"> <figure class="ph" data-img="brewery">
-            <img src="images/brewery.jpg" alt="Brewery" loading="lazy"width="800" height="533">
+          </div>
+          <div class="cat reveal"> <figure class="ph" data-img="brewery">
+            <img src="images/brewery.jpg" alt="Brewery" loading="lazy" width="800" height="533">
           </figure>
           <a href="attractions.html#food">Food</a>
-          </article>
+          </div>
         </div>
       </div>
     </section>
     <!-- Quote with background photo -->
-    <section class="quote fx-quote">
+    <div class="quote fx-quote">
       <div class="fx" data-fx="quote" aria-hidden="true"></div>
       <figure class="ph" data-img="quote"><img src="images/quote.jpg" alt=""
           loading="lazy" width="800" height="533"></figure>
@@ -127,16 +128,16 @@
         <blockquote>A small town with a very big story.</blockquote><a class="btn" href="visit.html">Plan your
           visit</a>
       </div>
-    </section>
+    </div>
     <!-- Statistics -->
 
-    <section class="sec">
+    <div class="sec">
         <div class="wrap stats">
         <div class="reveal"><b data-n="1992">1992</b><span>UNESCO inscription</span></div>
         <div class="reveal"><b data-n="300">300</b><span>approx. historic houses</span></div>
         <div class="reveal"><b data-n="5">5</b><span>castle courtyards</span></div>
       </div>
-    </section>
+    </div>
     <!-- Highlights -->
     <section class="sec alt">
       <div class="wrap">
@@ -146,7 +147,7 @@
         <div class="grid">
           <article class="story reveal">
             <figure class="ph curtain" data-img="castle">
-              <img src="images/castle.jpg" alt="Krumlov Castle"loading="lazy" width="800" height="533">
+              <img src="images/castle.jpg" alt="Krumlov Castle" loading="lazy" width="800" height="533">
             </figure>
             <span class="meta">History</span>
             <h3>Krumlov Castle</h3>
@@ -200,7 +201,7 @@
             <span class="ph" data-img="brewery"><img src="images/brewery.jpg" alt="Eggenberg Brewery" loading="lazy" width="800" height="533"></span>
           </button>
         </div>
-        <dialog id="lb" aria-label="Image viewer"><img alt=""><br><button class="btn" id="lbx">Close</button>
+        <dialog id="lb" aria-label="Image viewer"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><br><button class="btn" id="lbx">Close</button>
         </dialog>
       </div>
     </section>
@@ -211,8 +212,14 @@
       <div class="cols">
         <div>
           <p class="logo">Český Krumlov</p>
-          <p>Authors: SHAJI JOB | HEIDARI MEHDI | MD ABU SUFIAN | RUHA<br>Course: Internet
-            Technologies – Client Side, CZU Prague.</p>
+          <h3>Authors</h3>
+          <ul class="authors">
+            <li>SHAJI JOB</li>
+            <li>HEIDARI MEHDI</li>
+            <li>MD ABU SUFIAN</li>
+            <li>RUHA</li>
+          </ul>
+          <p>Course: Internet Technologies – Client Side, CZU Prague.</p>
         </div>
         <div>
           <h3>Quick links</h3>
@@ -223,6 +230,7 @@
             <li><a href="visit.html">Plan your visit</a></li>
             <li><a href="about.html">About</a></li>
           </ul>
+        </div>
       </div>
     </div>
   </footer>

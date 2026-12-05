@@ -247,10 +247,12 @@ form .btn { justify-self: start; cursor: pointer; margin-top: .5rem; }
 /* ===== 14. FOOTER ===== */
 footer { padding: 4rem 0 2rem; background: var(--bg2); font-size: .9rem; color: var(--mut); text-align: center; }
 footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 3rem; }
-footer h4 { margin: 0 0 .8rem; color: var(--ink); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+footer h3 { margin: 0 0 .8rem; color: var(--ink); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
 footer ul { margin: 0; padding: 0; list-style: none; }
 footer a { color: inherit; }
-footer .logo { font: italic 400 1.8rem var(--serif); color: var(--ink); }
+footer .logo { font: italic 400 1.8rem var(--serif); color: var(--ink); margin: 0 0 1rem; }
+footer .authors { margin: 0 0 .8rem; }
+footer .authors li + li { margin-top: .3rem; }
 footer .end { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .8rem; }
 
 /* ===== 15. ANIMATIONS (gentle: fade-ins, curtain reveal, Ken Burns) ===== */
