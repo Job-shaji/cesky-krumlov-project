@@ -56,7 +56,7 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .hero .slide.is-active { opacity: 1; }
 .hero .slide.is-active img { animation: hero-zoom 6s ease-out both; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(20, 14, 8, .35), rgba(20, 14, 8, .15) 40%, rgba(20, 14, 8, .65)); }
-.hero-in { position: absolute; z-index: 2; bottom: clamp(5.5rem, 11vh, 8rem); left: max(calc((100% - 72rem) / 2), 1.5rem); width: min(42rem, var(--w)); animation: hero-copy-in .6s ease-out both; }
+.hero-in { position: absolute; z-index: 3; bottom: clamp(5.5rem, 11vh, 8rem); left: max(calc((100% - 72rem) / 2), 1.5rem); width: min(42rem, var(--w)); animation: hero-copy-in .6s ease-out both; }
 .hero-in > .script, .hero-in h1, .hero-in p { text-shadow: 0 0 3px rgba(255, 255, 255, .03); }
 .hero .script { color: #fff; font-size: clamp(3.2rem, 8vw, 6rem); }
 .hero h1 { max-width: 14ch; font-size: clamp(3rem, 9vw, 7rem); }
@@ -65,7 +65,7 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .hero .btn:hover { background: transparent; color: #fff; }
 .hero .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
 .hero .btn.ghost:hover { background: #fff; color: #2c2723; }
-.hero-controls { position: absolute; z-index: 3; right: max(calc((100% - 72rem) / 2), 1.5rem); bottom: 2rem; display: flex; gap: .55rem; }
+.hero-controls { position: absolute; z-index: 4; right: max(calc((100% - 72rem) / 2), 1.5rem); bottom: 2rem; display: flex; gap: .55rem; }
 .hero-control { position: relative; width: 3.25rem; padding: .5rem 0; border: 0; background: transparent; color: #ffffffa6; font-size: .72rem; text-align: left; }
 .hero-control::before, .hero-control::after { position: absolute; top: 0; left: 0; height: 2px; content: ""; }
 .hero-control::before { width: 100%; background: #ffffff55; }
@@ -73,6 +73,8 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .hero-control.is-active { color: #fff; }
 .hero-control.is-active::after { animation: hero-progress 6.5s linear forwards; }
 .hero-control:focus-visible { outline-color: #fff; }
+.fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero .fx { z-index: 2; }
 
 /* ===== 5. SECTIONS ===== */
 .sec { padding: 6rem 0; }
@@ -80,7 +82,8 @@ nav ul a:hover::after, nav a[aria-current]::after { scale: 1 1; }
 .wrap { width: var(--w); margin: auto; }
 .head { max-width: 40rem; margin-bottom: 3rem; }
 .lead { color: var(--mut); font-size: 1.1rem; }
-.page-head { padding: 9rem 0 3rem; background: var(--bg2); }
+.page-head { position: relative; overflow: hidden; padding: 9rem 0 3rem; background: var(--bg2); }
+.page-head .wrap { position: relative; }
 .page-head h1 { margin-bottom: .6rem; }
 
 /* ===== 6. ABOUT (photo collage + text) ===== */
