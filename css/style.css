@@ -11,6 +11,28 @@
 :root { --serif: "Newsreader", Georgia, serif; --sans: "Poppins", system-ui, sans-serif; --script: "Waterfall", cursive; --w: min(72rem, 100% - 3rem); }
 :root { --notice-height: 1.8rem; }
 
+/* ===== 1b. BOOTSTRAP THEME (map Bootstrap tokens to our palettes) ===== */
+:root {
+  --bs-body-font-family: var(--sans);
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-primary: var(--accent);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent);
+  --bs-border-color: var(--line);
+  --bs-emphasis-color: var(--ink);
+}
+[data-palette=cream] { --bs-primary-rgb: 1, 46, 45; }
+[data-palette=rose] { --bs-primary-rgb: 161, 74, 92; }
+[data-palette=sage] { --bs-primary-rgb: 79, 107, 69; }
+[data-palette=midnight] { --bs-primary-rgb: 160, 136, 37; }
+
+/* Accent-coloured tooltips + on-palette toast, so they follow the theme */
+.tooltip { --bs-tooltip-bg: var(--accent); --bs-tooltip-color: var(--on); --bs-tooltip-opacity: 1; }
+.tooltip .tooltip-arrow::before { border-top-color: var(--accent); border-bottom-color: var(--accent); }
+.toast { --bs-toast-bg: var(--bg); --bs-toast-color: var(--ink); --bs-toast-border-color: var(--line); }
+.toast-header { --bs-toast-header-color: var(--ink); --bs-toast-header-bg: var(--bg2); }
+
 /* ===== 2. BASE ===== */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
