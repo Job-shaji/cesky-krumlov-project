@@ -140,12 +140,21 @@ function boot({ scroll, animate, stagger, inView, hover }) {
     0.06
   );
 
-  // Section headings slide in from alternating sides.
-  document.querySelectorAll(".head").forEach((head, i) => {
-    const title = head.querySelector("h2") || head;
-    inView(head, () => {
-      animate(title, { x: [i % 2 ? 70 : -70, 0], opacity: [0, 1] }, { duration: 0.7, ease: "easeOut" });
-    }, { amount: 0.4 });
+  // Headings cascade in word-by-word with a spring rise + slight tilt.
+  document.querySelectorAll("main h2:not(.sr)").forEach((h2) => {
+    const words = h2.textContent.trim().split(/\s+/);
+    h2.textContent = "";
+    const spans = words.map((word) => {
+      const s = document.createElement("span");
+      s.textContent = word;
+      s.style.display = "inline-block";
+      h2.appendChild(s);
+      h2.appendChild(document.createTextNode(" "));
+      return s;
+    });
+    inView(h2, () => {
+      animate(spans, { y: [34, 0], rotate: [10, 0], opacity: [0, 1] }, { ...spring, delay: stagger(0.055) });
+    }, { amount: 0.5 });
   });
 
   /* ===== C. CARD STACK — "Discover / Explore by interest" ===== */
@@ -349,19 +358,36 @@ function boot({ scroll, animate, stagger, inView, hover }) {
 
   if (typeof hover !== "function") return;
 
-  // Card hover — clearly visible lift + zoom + glow.
-  const cardHover = (sel, raised) => {
-    const resting = { y: 0, scale: 1, boxShadow: "0 0 0 0 rgba(20,14,8,0)" };
+  // 3D perspective tilt — cards and gallery tiles rotate toward the cursor
+  // with a spring snap-back (more vivid than a flat lift).
+  const tilt = (sel, { rot, lift, scale: sc, shadow }) => {
     document.querySelectorAll(sel).forEach((el) => {
+      el.style.transformStyle = "preserve-3d";
+      el.style.willChange = "transform";
       hover(el, () => {
-        animate(el, raised, { type: "spring", bounce: 0.3, duration: 0.5 });
-        return () => animate(el, resting, { type: "spring", bounce: 0.3, duration: 0.5 });
+        const onMove = (event) => {
+          const r = el.getBoundingClientRect();
+          const px = (event.clientX - r.left) / r.width - 0.5;
+          const py = (event.clientY - r.top) / r.height - 0.5;
+          animate(el, {
+            rotateY: px * rot,
+            rotateX: -py * rot,
+            y: lift,
+            scale: sc,
+            boxShadow: shadow
+          }, { type: "spring", bounce: 0.25, duration: 0.55 });
+        };
+        el.addEventListener("pointermove", onMove, { passive: true });
+        return () => {
+          el.removeEventListener("pointermove", onMove);
+          animate(el, { rotateY: 0, rotateX: 0, y: 0, scale: 1, boxShadow: "0 0 0 0 rgba(20,14,8,0)" }, { type: "spring", bounce: 0.3, duration: 0.6 });
+        };
       });
     });
   };
 
-  cardHover(".story", { y: -10, scale: 1.04, boxShadow: "0 24px 48px -22px rgba(20,14,8,.45)" });
-  cardHover(".thumb", { y: -6,  scale: 1.08, boxShadow: "0 18px 36px -18px rgba(20,14,8,.55)" });
+  tilt(".story", { rot: 9, lift: -10, scale: 1.04, shadow: "0 24px 48px -22px rgba(20,14,8,.45)" });
+  tilt(".thumb", { rot: 14, lift: -6, scale: 1.07, shadow: "0 16px 30px -16px rgba(20,14,8,.5)" });
 
 
   // Magnetic buttons — pull toward the cursor, then spring back to rest.
@@ -378,6 +404,37 @@ function boot({ scroll, animate, stagger, inView, hover }) {
         el.removeEventListener("pointermove", onMove);
         animate(el, { x: 0, y: 0 }, { type: "spring", bounce: 0.5, duration: 0.5 });
       };
+    });
+  });
+
+  // Cursor spotlight — a warm glow trails the pointer (fine pointers only).
+  if (matchMedia("(pointer: fine)").matches) {
+    const glow = document.createElement("div");
+    glow.setAttribute("aria-hidden", "true");
+    glow.style.cssText =
+      "position:fixed;top:0;left:0;width:520px;height:520px;z-index:2;pointer-events:none;" +
+      "border-radius:50%;opacity:0;will-change:transform;" +
+      "background:radial-gradient(circle, rgba(230,180,92,.18), rgba(230,180,92,.05) 45%, transparent 70%);";
+    document.body.append(glow);
+    let seen = false;
+    addEventListener("pointermove", (event) => {
+      if (!seen) { seen = true; glow.style.opacity = "1"; }
+      animate(glow, { x: event.clientX - 260, y: event.clientY - 260 }, { type: "spring", bounce: 0, duration: 0.8 });
+    }, { passive: true });
+  }
+
+  // Button click ripple — a ring expands from the click point.
+  document.querySelectorAll(".btn").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) * 2;
+      const ring = document.createElement("span");
+      ring.className = "ripple";
+      ring.style.width = ring.style.height = size + "px";
+      ring.style.left = (event.clientX - r.left - size / 2) + "px";
+      ring.style.top = (event.clientY - r.top - size / 2) + "px";
+      btn.appendChild(ring);
+      ring.addEventListener("animationend", () => ring.remove());
     });
   });
 }
