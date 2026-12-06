@@ -1,0 +1,7 @@
+{
+  "context_servers": {
+    "threejs-resources": {
+      "url": "https://threejsresources.com/api/mcp"
+    }
+  }
+}

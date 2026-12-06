@@ -6,6 +6,8 @@
    - "aurora" : soft flowing colour wash behind a section
    - "cats"   : gentle falling snow over the interest tiles
    - "quote"  : gentle falling snow over the quote background
+   - "constellation" : interactive accent-coloured particle network (points + lines)
+   - "ripple"  : soft accent rings that ripple out from the pointer
    The accent-tinted effects are palette-aware; everything fades with scroll,
    respects prefers-reduced-motion, pauses when the page is hidden, and degrades
    gracefully if the CDN or WebGL is unavailable. */
@@ -37,6 +39,8 @@ function boot() {
           type === "cats"   ? createSnow(THREE, host, sprite, false) :
           type === "quote"  ? createSnow(THREE, host, sprite, true) :
           type === "hero"   ? createSnow(THREE, host, sprite, true) :
+          type === "constellation" ? createConstellation(THREE, host, sprite) :
+          type === "ripple"  ? createRipple(THREE, host) :
           createSpecks(THREE, host, sprite);
         if (fx) effects.push(fx);
       });
@@ -415,4 +419,295 @@ function createSnow(THREE, host, sprite, dark) {
   };
 
   return { renderer, scene, camera, update, resize };
+}
+
+// ===== "constellation" : interactive particle network (accent colour, light bg) =====
+function createConstellation(THREE, host, sprite) {
+  let fx;
+  try {
+    fx = makeRenderer(THREE, host);
+  } catch (err) {
+    console.warn("WebGL not available, constellation skipped.", err);
+    return null;
+  }
+  const { renderer, camera } = fx;
+  let w = fx.w;
+  let h = fx.h;
+
+  const scene = new THREE.Scene();
+
+  const count = Math.max(36, Math.min(96, Math.round((w * h) / 16000)));
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const parts = [];
+  for (let i = 0; i < count; i++) {
+    const x = (Math.random() - 0.5) * w;
+    const y = (Math.random() - 0.5) * h;
+    parts.push({
+      hx: x,
+      hy: y,
+      x,
+      y,
+      drift: 0.2 + Math.random() * 0.5,
+      phase: Math.random() * Math.PI * 2,
+    });
+  }
+
+  // Link each point to its two nearest neighbours (computed from home positions).
+  const links = [];
+  for (let i = 0; i < count; i++) {
+    const dists = [];
+    for (let j = 0; j < count; j++) {
+      if (j === i) continue;
+      const dx = parts[i].hx - parts[j].hx;
+      const dy = parts[i].hy - parts[j].hy;
+      dists.push({ j, d: dx * dx + dy * dy });
+    }
+    dists.sort((a, b) => a.d - b.d);
+    for (let k = 0; k < 2; k++) {
+      const j = dists[k].j;
+      if (i < j) links.push([i, j]);
+    }
+  }
+  const linePositions = new Float32Array(links.length * 6);
+
+  const pointsGeom = new THREE.BufferGeometry();
+  pointsGeom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  pointsGeom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+  const pointsMat = new THREE.PointsMaterial({
+    size: 3.2,
+    map: sprite,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.75,
+    depthWrite: false,
+    depthTest: false,
+    sizeAttenuation: false,
+    blending: THREE.NormalBlending,
+  });
+
+  const linesGeom = new THREE.BufferGeometry();
+  linesGeom.setAttribute("position", new THREE.BufferAttribute(linePositions, 3));
+  const linesMat = new THREE.LineBasicMaterial({
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+    depthTest: false,
+  });
+
+  scene.add(new THREE.Points(pointsGeom, pointsMat));
+  scene.add(new THREE.LineSegments(linesGeom, linesMat));
+
+  const setColors = (base) => {
+    for (let i = 0; i < count; i++) {
+      colors[i * 3] = base.r;
+      colors[i * 3 + 1] = base.g;
+      colors[i * 3 + 2] = base.b;
+    }
+    pointsGeom.attributes.color.needsUpdate = true;
+    linesMat.color.copy(base);
+  };
+  setColors(parseColor(THREE, accentHex));
+
+  let mx = 0, my = 0, tx = 0, ty = 0, hasPointer = false;
+  const onMove = (e) => {
+    const r = host.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    tx = e.clientX - r.left - w / 2;
+    ty = h / 2 - (e.clientY - r.top);
+    hasPointer = true;
+  };
+  if (!reduced) addEventListener("pointermove", onMove, { passive: true });
+
+  const R = 130;
+  const R2 = R * R;
+
+  const update = (t) => {
+    const vis = inView(host);
+    pointsMat.opacity = 0.75 * vis;
+    linesMat.opacity = 0.22 * vis;
+
+    mx += (tx - mx) * 0.05;
+    my += (ty - my) * 0.05;
+
+    for (let i = 0; i < count; i++) {
+      const p = parts[i];
+      // Ease back toward a slowly drifting home position.
+      p.x += (p.hx + Math.sin(t * p.drift + p.phase) * 8 - p.x) * 0.03;
+      p.y += (p.hy + Math.cos(t * p.drift * 0.8 + p.phase) * 8 - p.y) * 0.03;
+
+      // Gently push points away from the pointer.
+      if (hasPointer) {
+        const ddx = p.x - mx;
+        const ddy = p.y - my;
+        const d2 = ddx * ddx + ddy * ddy;
+        if (d2 < R2 && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const f = (1 - d / R) * 6;
+          p.x += (ddx / d) * f;
+          p.y += (ddy / d) * f;
+        }
+      }
+      positions[i * 3] = p.x;
+      positions[i * 3 + 1] = p.y;
+      positions[i * 3 + 2] = 0;
+    }
+    pointsGeom.attributes.position.needsUpdate = true;
+
+    for (let L = 0; L < links.length; L++) {
+      const a = parts[links[L][0]];
+      const b = parts[links[L][1]];
+      linePositions[L * 6] = a.x;
+      linePositions[L * 6 + 1] = a.y;
+      linePositions[L * 6 + 2] = 0;
+      linePositions[L * 6 + 3] = b.x;
+      linePositions[L * 6 + 4] = b.y;
+      linePositions[L * 6 + 5] = 0;
+    }
+    linesGeom.attributes.position.needsUpdate = true;
+  };
+
+  const resize = () => {
+    w = host.clientWidth || innerWidth;
+    h = host.clientHeight || innerHeight;
+    camera.left = -w / 2;
+    camera.right = w / 2;
+    camera.top = h / 2;
+    camera.bottom = -h / 2;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  };
+
+  return { renderer, scene, camera, update, resize, setAccent: setColors };
+}
+
+// ===== "ripple" : soft accent rings that ripple out from the pointer =====
+function createRipple(THREE, host) {
+  let fx;
+  try {
+    fx = makeRenderer(THREE, host);
+  } catch (err) {
+    console.warn("WebGL not available, ripple skipped.", err);
+    return null;
+  }
+  const { renderer, camera } = fx;
+
+  const scene = new THREE.Scene();
+  const MAX_RIP = 6;
+  const LIFE = 3.0;
+  const rips = []; // { x, y, born } in UV space (0..1, origin bottom-left)
+
+  const uniforms = {
+    uTime: { value: 0 },
+    uFade: { value: 1 },
+    uA: { value: parseColor(THREE, accentHex) },
+    uB: { value: parseColor(THREE, "#e6b45c") },
+    uRes: { value: new THREE.Vector2(1, 1) },
+  };
+  for (let i = 0; i < MAX_RIP; i++) {
+    uniforms["uRipAge" + i] = { value: -1000 };
+    uniforms["uRipPos" + i] = { value: new THREE.Vector2(0.5, 0.5) };
+  }
+
+  // Build unrolled ripple blocks to avoid GLSL ES 1.00 array-index-in-loop issues.
+  let blocks = "";
+  for (let i = 0; i < MAX_RIP; i++) {
+    blocks += `
+      {
+        float age = uTime - uRipAge${i};
+        if (age >= 0.0 && age <= ${LIFE.toFixed(1)}) {
+          vec2 c = (uRipPos${i} - 0.5) * vec2(aspect, 1.0);
+          float d = length(p - c);
+          float r = age * 0.55;
+          float band = exp(-abs(d - r) * 26.0);
+          float fade = 1.0 - age / ${LIFE.toFixed(1)};
+          col += (uA * 0.85 + uB * 0.15) * band * fade;
+        }
+      }`;
+  }
+
+  const material = new THREE.ShaderMaterial({
+    vertexShader: QUAD_VERT,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform float uTime;
+      uniform float uFade;
+      uniform vec3 uA;
+      uniform vec3 uB;
+      uniform vec2 uRes;
+      uniform float uRipAge0; uniform vec2 uRipPos0;
+      uniform float uRipAge1; uniform vec2 uRipPos1;
+      uniform float uRipAge2; uniform vec2 uRipPos2;
+      uniform float uRipAge3; uniform vec2 uRipPos3;
+      uniform float uRipAge4; uniform vec2 uRipPos4;
+      uniform float uRipAge5; uniform vec2 uRipPos5;
+      void main() {
+        float aspect = uRes.x / uRes.y;
+        vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
+        vec3 col = vec3(0.0);
+${blocks}
+        gl_FragColor = vec4(col, uFade * 0.85);
+      }
+    `,
+    uniforms,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+
+  let mx = 0.5, my = 0.5, hasPointer = false;
+  let lastSpawn = -10;
+  let lastAmbient = 0;
+  const onMove = (e) => {
+    const r = host.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    mx = (e.clientX - r.left) / r.width;
+    my = 1 - (e.clientY - r.top) / r.height;
+    hasPointer = true;
+  };
+  if (!reduced) addEventListener("pointermove", onMove, { passive: true });
+
+  const spawn = (x, y, t) => {
+    rips.push({ x, y, born: t });
+    if (rips.length > MAX_RIP) rips.shift();
+  };
+
+  const update = (t) => {
+    // Pointer-follow rings (throttled so the trail stays airy).
+    if (hasPointer && t - lastSpawn > 0.14) {
+      spawn(mx, my, t);
+      lastSpawn = t;
+    }
+    // A couple of slow ambient rings so the section still feels alive.
+    if (t - lastAmbient > 2.4) {
+      spawn(0.5 + Math.sin(t * 0.3) * 0.35, 0.5 + Math.cos(t * 0.23) * 0.35, t);
+      lastAmbient = t;
+    }
+
+    for (let i = 0; i < MAX_RIP; i++) {
+      const rip = rips[rips.length - 1 - i];
+      if (rip) {
+        uniforms["uRipAge" + i].value = rip.born;
+        uniforms["uRipPos" + i].value.set(rip.x, rip.y);
+      } else {
+        uniforms["uRipAge" + i].value = -1000;
+      }
+    }
+    uniforms.uTime.value = t;
+    uniforms.uFade.value = inView(host);
+  };
+
+  const resize = () => {
+    const w = host.clientWidth || innerWidth;
+    const h = host.clientHeight || innerHeight;
+    uniforms.uRes.value.set(w, h);
+    renderer.setSize(w, h, false);
+  };
+
+  return { renderer, scene, camera, update, resize, setAccent: (c) => uniforms.uA.value.copy(c) };
 }

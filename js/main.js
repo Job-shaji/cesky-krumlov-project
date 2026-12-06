@@ -129,10 +129,15 @@
   // ===== 8. INTERACTIVE MAP (Leaflet + OpenStreetMap) =====
   addEventListener("load", () => {
     const m = $("#map"); if (!m || !window.L) return;
-    const map = L.map(m).setView([48.8112, 14.3165], 15);
+    const map = L.map(m).setView([48.8112, 14.3165], 17);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 19 }).addTo(map);
+    const pin = L.divIcon({ className: "ck-pin", html: '<span class="ck-pin-core"></span>', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -16] });
     [["Krumlov Castle", 48.8109, 14.3156], ["Main square (Náměstí Svornosti)", 48.8117, 14.3177], ["Cloak Bridge", 48.8103, 14.3153]]
-      .forEach(([n, a, b]) => L.marker([a, b]).addTo(map).bindPopup(n));
+      .forEach(([n, a, b]) => {
+        const mk = L.marker([a, b], { icon: pin, title: n }).addTo(map).bindPopup(n);
+        const el = mk.getElement();
+        if (el) el.setAttribute("aria-label", n);
+      });
   });
 
   // ===== 9. CONTACT FORM (prototype, ready for AJAX next semester) =====
