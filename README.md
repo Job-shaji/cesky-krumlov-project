@@ -283,7 +283,7 @@ First time:
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git init && git add . && git commit -m "Initial version" && git branch -M main
-git remote add origin https://github.com/Mehdi-Heidari-X777/cesky-krumlov-project.git
+git remote add origin https://github.com/Job-shaji/cesky-krumlov-project.git
 git push -u origin main
 ```
 
@@ -292,7 +292,7 @@ Site: `https://Mehdi-Heidari-X777.github.io/cesky-krumlov-project/`.
 
 Later: `git add . && git commit -m "What changed" && git push`.
 
-Canonical links, `sitemap.xml` and `robots.txt` already use `https://Mehdi-Heidari-X777.github.io/cesky-krumlov-project/`.
+Canonical links, `sitemap.xml` and `robots.txt` already use `(https://github.com/Job-shaji/cesky-krumlov-project.git)`.
 
 ## 16. Sources and image credits
 
