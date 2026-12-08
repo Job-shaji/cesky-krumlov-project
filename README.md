@@ -13,7 +13,7 @@
 > **Student project, used for teaching only.**
 > Course: Internet Technologies – Client Side (Winter semester), Czech University of Life Sciences Prague (CZU).
 
-**Live demo:** https://Mehdi-Heidari-X777.github.io/cesky-krumlov-project/ · **Part 1:** `Krumlov_Part1_Project_Analysis_and_Wireframes.docx` · **Part 2:** `Krumlov_Part2_Realisation.docx`
+**Live demo:** https://.github.io/cesky-krumlov-project/ · **Part 1:** `Krumlov_Part1_Project_Analysis_and_Wireframes.docx` · **Part 2:** `Krumlov_Part2_Realisation.docx`
 
 ## Table of contents
 
